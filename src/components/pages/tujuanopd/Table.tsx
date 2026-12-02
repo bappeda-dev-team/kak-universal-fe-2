@@ -1,17 +1,12 @@
 "use client";
 
-import {
-  ButtonRed,
-  ButtonGreen,
-  ButtonSky,
-  ButtonBlackBorder,
-} from "@/components/global/Button";
+import { ButtonRed, ButtonGreen, ButtonSky, ButtonBlackBorder } from "@/components/global/Button";
 import React, { useEffect, useState } from "react";
 import { LoadingClip } from "@/components/global/Loading";
 import { AlertNotification, AlertQuestion } from "@/components/global/Alert";
 import { TahunNull, OpdTahunNull } from "@/components/global/OpdTahunNull";
 import { getToken, getUser, getOpdTahun } from "@/components/lib/Cookie";
-import { TbPencil, TbTrash, TbCirclePlus, TbPrinter } from "react-icons/tb";
+import { TbPencil, TbTrash, TbCirclePlus, TbPrinter, TbRefresh } from "react-icons/tb";
 import { ModalTujuanOpd } from "./ModalTujuanOpd";
 import { useCetakTujuanOpd } from "@/app/(main)/Renstra/tujuanopd/useCetakTujuanOpd";
 
@@ -32,6 +27,8 @@ interface Indikator {
   id: string;
   indikator: string;
   definisi_operasional: string;
+  jenis_realisasi: string;
+  tipe_realisasi: string;
   rumus_perhitungan: string;
   sumber_data: string;
   target: Target[];
@@ -69,14 +66,7 @@ interface table {
   tipe: "laporan" | "opd";
 }
 
-const Table: React.FC<table> = ({
-  tipe,
-  id_periode,
-  tahun_awal,
-  tahun_akhir,
-  jenis,
-  tahun_list,
-}) => {
+const Table: React.FC<table> = ({ tipe, id_periode, tahun_awal, tahun_akhir, jenis, tahun_list }) => {
   const [Tujuan, setTujuan] = useState<tujuan[]>([]);
 
   const [PeriodeNotFound, setPeriodeNotFound] = useState<boolean | null>(null);
@@ -166,24 +156,9 @@ const Table: React.FC<table> = ({
     if (User?.roles !== undefined) {
       fetchTujuanOpd();
     }
-  }, [
-    token,
-    User,
-    Tahun,
-    FetchTrigger,
-    SelectedOpd,
-    tahun_awal,
-    tahun_akhir,
-    jenis,
-  ]);
+  }, [token, User, Tahun, FetchTrigger, SelectedOpd, tahun_awal, tahun_akhir, jenis]);
 
-  const { cetakPdfTujuanOpd } = useCetakTujuanOpd(
-    Tujuan,
-    nama_opd,
-    tahun_awal,
-    tahun_akhir,
-    tahun_list,
-  );
+  const { cetakPdfTujuanOpd } = useCetakTujuanOpd(Tujuan, nama_opd, tahun_awal, tahun_akhir, tahun_list);
 
   const hapusTujuanOpd = async (id: number) => {
     const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -216,6 +191,10 @@ const Table: React.FC<table> = ({
       console.error(err);
     }
   };
+
+  const refresh = () => {
+    setFetchTrigger((prev) => !prev);
+  }
 
   const handleModalNewTujuan = () => {
     if (isOpenNewTujuan) {
@@ -280,10 +259,19 @@ const Table: React.FC<table> = ({
     <div>
       {tipe === "opd" && (
         <div className="flex items-center justify-between px-5 py-2">
-          <ButtonSky onClick={() => handleModalNewTujuan()}>
-            <TbCirclePlus className="mr-1" />
-            Tambah Tujuan OPD
-          </ButtonSky>
+          <div className="flex items-center gap-2">
+            <ButtonSky onClick={() => handleModalNewTujuan()}>
+              <TbCirclePlus className="mr-1" />
+              Tambah Tujuan OPD
+            </ButtonSky>
+            <button
+              className="border p-1 rounded-full border-sky-600 text-sky-600 hover:bg-sky-100"
+              onClick={refresh}
+              title="Muat Ulang / Refresh"
+            >
+              <TbRefresh />
+            </button>
+          </div>
           <ButtonBlackBorder
             className="flex items-center gap-1"
             onClick={cetakPdfTujuanOpd}
@@ -297,62 +285,22 @@ const Table: React.FC<table> = ({
         <table className="w-full">
           <thead>
             <tr className="bg-emerald-500 text-white">
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-3 min-w-[50px] text-center"
-              >
-                No
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-3 min-w-[400px]"
-              >
-                Urusan & Bidang Urusan
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-3 min-w-[300px]"
-              >
-                Tujuan OPD
-              </th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[50px] text-center">No</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[400px]">Urusan & Bidang Urusan</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[300px]">Tujuan OPD</th>
               {tipe === "opd" && (
-                <th
-                  rowSpan={2}
-                  className="border-r border-b px-6 py-3 min-w-[100px]"
-                >
+                <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[100px]">
                   Aksi
                 </th>
               )}
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-3 min-w-[200px]"
-              >
-                Indikator
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-3 min-w-[300px]"
-              >
-                Definisi Operasional
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-3 min-w-[300px]"
-              >
-                Rumus Perhitungan
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-3 min-w-[200px]"
-              >
-                Sumber Data
-              </th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[200px]">Indikator</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[150px]">Jenis Realisasi</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[150px]">Tipe Realisasi</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[300px]">Definisi Operasional</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[300px]">Rumus Perhitungan</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[200px]">Sumber Data</th>
               {tahun_list.map((item: any) => (
-                <th
-                  key={item}
-                  colSpan={2}
-                  className="border-l border-b px-6 py-3 min-w-[100px]"
-                >
+                <th key={item} colSpan={2} className="border-l border-b px-6 py-3 min-w-[100px]">
                   {item}
                 </th>
               ))}
@@ -360,79 +308,36 @@ const Table: React.FC<table> = ({
             <tr className="bg-emerald-500 text-white">
               {tahun_list.map((item: any) => (
                 <React.Fragment key={item}>
-                  <th className="border-l border-b px-6 py-3 min-w-[50px]">
-                    Target
-                  </th>
-                  <th className="border-l border-b px-6 py-3 min-w-[50px]">
-                    Satuan
-                  </th>
+                  <th className="border-l border-b px-6 py-3 min-w-[50px]">Target</th>
+                  <th className="border-l border-b px-6 py-3 min-w-[50px]">Satuan</th>
                 </React.Fragment>
               ))}
             </tr>
-            <tr className="bg-emerald-500 text-white">
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[50px] text-center"
-              >
-                1
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[400px]"
-              >
-                2
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[300px]"
-              >
-                3
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[100px]"
-              >
-                4
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[200px]"
-              >
-                5
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[200px]"
-              >
-                6
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[200px]"
-              >
-                7
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[200px]"
-              >
-                8
-              </th>
+            <tr className="bg-emerald-700 text-white">
+              <th rowSpan={2} className="border-r border-b px-6 py-1 min-w-[50px] text-center">1</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1 min-w-[400px]">2</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1 min-w-[300px]">3</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1 min-w-[100px]">4</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1 min-w-[200px]">5</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1 min-w-[200px]">6</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1 min-w-[200px]">7</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1 min-w-[200px]">8</th>
             </tr>
-            <tr className="bg-emerald-500 text-white">
-              <React.Fragment>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">9</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">10</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">11</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">12</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">13</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">14</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">15</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">16</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">17</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">18</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">19</th>
-              </React.Fragment>
+            <tr className="bg-emerald-700 text-white">
+              <th className="border-l border-b px-6 py-1 min-w-[50px]">9</th>
+              <th className="border-l border-b px-6 py-1 min-w-[50px]">10</th>
+              <th className="border-l border-b px-6 py-1 min-w-[50px]">11</th>
+              <th className="border-l border-b px-6 py-1 min-w-[50px]">12</th>
+              <th className="border-l border-b px-6 py-1 min-w-[50px]">13</th>
+              <th className="border-l border-b px-6 py-1 min-w-[50px]">14</th>
+              <th className="border-l border-b px-6 py-1 min-w-[50px]">15</th>
+              <th className="border-l border-b px-6 py-1 min-w-[50px]">16</th>
+              <th className="border-l border-b px-6 py-1 min-w-[50px]">17</th>
+              <th className="border-l border-b px-6 py-1 min-w-[50px]">18</th>
+              <th className="border-l border-b px-6 py-1 min-w-[50px]">19</th>
+              <th className="border-l border-b px-6 py-1 min-w-[50px]">20</th>
+              <th className="border-l border-b px-6 py-1 min-w-[50px]">21</th>
+              <th className="border-l border-b px-6 py-1 min-w-[50px]">22</th>
             </tr>
           </thead>
           <tbody>
@@ -451,8 +356,7 @@ const Table: React.FC<table> = ({
                       (item.indikator.length === 0 ? 1 : item.indikator.length),
                     0,
                   ) +
-                  data.tujuan_opd.length +
-                  1;
+                  data.tujuan_opd.length + 1;
 
                 return (
                   // URUSAN DAN BIDANG URUSAN
@@ -559,6 +463,12 @@ const Table: React.FC<table> = ({
                                 {i.indikator || "-"}
                               </td>
                               <td className="border-x border-b border-emerald-500 px-6 py-6">
+                                {i.jenis_realisasi || "-"}
+                              </td>
+                              <td className="border-x border-b border-emerald-500 px-6 py-6">
+                                {i.tipe_realisasi || "-"}
+                              </td>
+                              <td className="border-x border-b border-emerald-500 px-6 py-6">
                                 {i.definisi_operasional || "-"}
                               </td>
                               <td className="border-x border-b border-emerald-500 px-6 py-6">
@@ -589,32 +499,36 @@ const Table: React.FC<table> = ({
           </tbody>
         </table>
         {/* MODAL EDIT TUJUAN */}
-        <ModalTujuanOpd
-          metode="baru"
-          kode_opd={kode_opd}
-          tahun={Tahun?.value}
-          tahun_awal={Number(tahun_awal)}
-          tahun_akhir={Number(tahun_akhir)}
-          tahun_list={tahun_list}
-          periode={id_periode}
-          isOpen={isOpenNewTujuan}
-          onClose={() => handleModalNewTujuan()}
-          onSuccess={() => setFetchTrigger((prev) => !prev)}
-        />
+        {isOpenNewTujuan &&
+          <ModalTujuanOpd
+            metode="baru"
+            kode_opd={kode_opd}
+            tahun={Tahun?.value}
+            tahun_awal={Number(tahun_awal)}
+            tahun_akhir={Number(tahun_akhir)}
+            tahun_list={tahun_list}
+            periode={id_periode}
+            isOpen={isOpenNewTujuan}
+            onClose={() => handleModalNewTujuan()}
+            onSuccess={refresh}
+          />
+        }
         {/* MODAL EDIT TUJUAN */}
-        <ModalTujuanOpd
-          metode="lama"
-          tahun_awal={Number(tahun_awal)}
-          tahun_akhir={Number(tahun_akhir)}
-          kode_opd={kode_opd}
-          id={IdTujuan}
-          tahun={Tahun?.value}
-          tahun_list={tahun_list}
-          periode={id_periode}
-          isOpen={isOpenEditTujuan}
-          onClose={() => handleModalEditTujuan(0)}
-          onSuccess={() => setFetchTrigger((prev) => !prev)}
-        />
+        {isOpenEditTujuan &&
+          <ModalTujuanOpd
+            metode="lama"
+            tahun_awal={Number(tahun_awal)}
+            tahun_akhir={Number(tahun_akhir)}
+            kode_opd={kode_opd}
+            id={IdTujuan}
+            tahun={Tahun?.value}
+            tahun_list={tahun_list}
+            periode={id_periode}
+            isOpen={isOpenEditTujuan}
+            onClose={() => handleModalEditTujuan(0)}
+            onSuccess={refresh}
+          />
+        }
       </div>
     </div>
   );

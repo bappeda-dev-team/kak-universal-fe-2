@@ -257,7 +257,7 @@ const TableSasaran: React.FC<table> = ({ kode_opd, tahun, menu }) => {
               {LoadingStatus ?
                 <div className="flex items-center gap-1">
                   <LoadingClip />
-                  Loading Status Lock Sasaran Pemda Penetapan
+                  Loading Status Lock Sasaran OPD Penetapan
                 </div>
                 :
                 <div className={`flex items-center justify-between w-full gap-1 ${Lock ? "text-red-800" : "text-emerald-800"}`}>
@@ -266,7 +266,7 @@ const TableSasaran: React.FC<table> = ({ kode_opd, tahun, menu }) => {
                       <div className="flex items-center gap-2">
                         <p className="p-1 border border-red-800 rounded-full"><TbLock /></p>
                         <div className="flex flex-col">
-                          <p className="font-semibold">Sasaran Pemda Penetapan Terkunci</p>
+                          <p className="font-semibold">Sasaran OPD Penetapan Terkunci</p>
                           <p className="text-sm font-light">Tidak bisa mengubah data yang terkunci / Lock</p>
                         </div>
                       </div>
@@ -286,7 +286,7 @@ const TableSasaran: React.FC<table> = ({ kode_opd, tahun, menu }) => {
                     <>
                       <div className="flex items-center gap-2">
                         <p className="p-1 border border-emerald-800 rounded-full"><TbLockOpen /></p>
-                        <p>Tujuan Pemda Penetapan Tidak Terkunci</p>
+                        <p>Tujuan OPD Penetapan Tidak Terkunci</p>
                       </div>
                       <ButtonBlack
                         className="flex items-center gap-1"
@@ -315,7 +315,9 @@ const TableSasaran: React.FC<table> = ({ kode_opd, tahun, menu }) => {
                 <th rowSpan={menu === "ranwal" ? 2 : 3} className="border-r border-b px-6 py-3 min-w-[300px]">Pemilik</th>
                 <th rowSpan={menu === "ranwal" ? 2 : 3} className="border-r border-b px-6 py-3 min-w-[300px]">Sasaran OPD</th>
                 <th rowSpan={menu === "ranwal" ? 2 : 3} className="border-r border-b px-6 py-3 min-w-[300px]">Tujuan OPD</th>
-                <th rowSpan={menu === "ranwal" ? 2 : 3} className="border-r border-b px-6 py-3 min-w-[200px] text-center">Aksi</th>
+                {menu != "ranwal" &&
+                  <th rowSpan={3} className="border-r border-b px-6 py-3 min-w-[200px] text-center">Aksi</th>
+                }
                 <th rowSpan={menu === "ranwal" ? 2 : 3} className="border-r border-b px-6 py-3 min-w-[200px]">Indikator</th>
                 <th rowSpan={menu === "ranwal" ? 2 : 3} className="border-r border-b px-6 py-3 min-w-[200px]">Definisi Operasional</th>
                 <th rowSpan={menu === "ranwal" ? 2 : 3} className="border-r border-b px-6 py-3 min-w-[200px]">Rumus Perhitungan</th>
@@ -349,7 +351,7 @@ const TableSasaran: React.FC<table> = ({ kode_opd, tahun, menu }) => {
               ) : (
                 Sasaran.filter((data: Sasaran) => data.is_hide === false).map(
                   (data: Sasaran, index: number) => {
-                    // Cek apakah data.tujuan_pemda ada
+                    // Cek apakah data.tujuan_OPD ada
 
                     const hasSasaran = data.sasaran_opd.length != 0;
                     const TotalRow =
@@ -413,27 +415,29 @@ const TableSasaran: React.FC<table> = ({ kode_opd, tahun, menu }) => {
                                     <p className="italic text-red-300 font-thin">tujuan opd belum di pilih</p>
                                   )}
                                 </td>
-                                <td
-                                  className={`border-x border-b ${Lock ? "border-red-500" : "border-emerald-500"} px-6 py-6 h-full`}
-                                  rowSpan={
-                                    item.indikator.length !== 0 ? item.indikator.length + 1 : 2}
-                                >
-                                  {Lock ? (
-                                    <div className="text-red-500 flex items-center justify-center">
-                                      <TbLockCancel size={30} />
-                                    </div>
-                                  ) : (
-                                    <div className="flex justify-center">
-                                      <ButtonSkyBorder
-                                        className="flex items-center gap-1"
-                                        onClick={() => handleTambahIndikator(item.id)}
-                                      >
-                                        <TbCirclePlus />
-                                        Indikator
-                                      </ButtonSkyBorder>
-                                    </div>
-                                  )}
-                                </td>
+                                {menu != "ranwal" &&
+                                  <td
+                                    className={`border-x border-b ${Lock ? "border-red-500" : "border-emerald-500"} px-6 py-6 h-full`}
+                                    rowSpan={
+                                      item.indikator.length !== 0 ? item.indikator.length + 1 : 2}
+                                  >
+                                    {Lock ? (
+                                      <div className="text-red-500 flex items-center justify-center">
+                                        <TbLockCancel size={30} />
+                                      </div>
+                                    ) : (
+                                      <div className="flex justify-center">
+                                        <ButtonSkyBorder
+                                          className="flex items-center gap-1"
+                                          onClick={() => handleTambahIndikator(item.id)}
+                                        >
+                                          <TbCirclePlus />
+                                          Indikator
+                                        </ButtonSkyBorder>
+                                      </div>
+                                    )}
+                                  </td>
+                                }
                               </tr>
                               {/* INDIKATOR */}
                               {item.indikator.length === 0 ? (
@@ -453,47 +457,49 @@ const TableSasaran: React.FC<table> = ({ kode_opd, tahun, menu }) => {
                                     <td className={`border-x border-b ${Lock ? "border-red-500" : "border-emerald-500"} px-6 py-6`}>
                                       <div className="flex flex-col gap-2">
                                         <p>{i.indikator || "-"}</p>
-                                        <div className="flex items-center justify-center gap-1 pt-2 border-t border-gray-300">
-                                          {Lock ? (
-                                            <div className="text-red-500 flex items-center justify-center">
-                                              <TbLockCancel size={30} />
-                                            </div>
-                                          ) : (
-                                            <>
-                                              <ButtonGreenBorder
-                                                onClick={() => {
-                                                  if (menu === "rankhir") {
-                                                    if (i.target_rankhir[0].id) {
-                                                      handleEditIndikator(i, i.target_ranwal, [])
+                                        {menu != "ranwal" &&
+                                          <div className="flex items-center justify-center gap-1 pt-2 border-t border-gray-300">
+                                            {Lock ? (
+                                              <div className="text-red-500 flex items-center justify-center">
+                                                <TbLockCancel size={30} />
+                                              </div>
+                                            ) : (
+                                              <>
+                                                <ButtonGreenBorder
+                                                  onClick={() => {
+                                                    if (menu === "rankhir") {
+                                                      if (i.target_rankhir[0].id) {
+                                                        handleEditIndikator(i, i.target_ranwal, [])
+                                                      } else {
+                                                        handleEditIndikator(i, i.target_ranwal, i.target_rankhir)
+                                                      }
                                                     } else {
-                                                      handleEditIndikator(i, i.target_ranwal, i.target_rankhir)
+                                                      if (i.target_penetapan[0].id) {
+                                                        handleEditIndikator(i, i.target_rankhir, [])
+                                                      } else {
+                                                        handleEditIndikator(i, i.target_rankhir, i.target_penetapan)
+                                                      }
                                                     }
-                                                  } else {
-                                                    if (i.target_penetapan[0].id) {
-                                                      handleEditIndikator(i, i.target_rankhir, [])
-                                                    } else {
-                                                      handleEditIndikator(i, i.target_rankhir, i.target_penetapan)
-                                                    }
+                                                  }}
+                                                  className="rounded-full"
+                                                >
+                                                  <TbPencil />
+                                                </ButtonGreenBorder>
+                                                <ButtonRedBorder
+                                                  onClick={() =>
+                                                    AlertQuestion("Hapus", "Hapus Indikator ini?", "question", "Hapus", "Batal",).then((resp) => {
+                                                      if (resp.isConfirmed) {
+                                                        hapusIndikator(i.kode_indikator,);
+                                                      }
+                                                    })
                                                   }
-                                                }}
-                                                className="rounded-full"
-                                              >
-                                                <TbPencil />
-                                              </ButtonGreenBorder>
-                                              <ButtonRedBorder
-                                                onClick={() =>
-                                                  AlertQuestion("Hapus", "Hapus Indikator ini?", "question", "Hapus", "Batal",).then((resp) => {
-                                                    if (resp.isConfirmed) {
-                                                      hapusIndikator(i.kode_indikator,);
-                                                    }
-                                                  })
-                                                }
-                                              >
-                                                <TbTrash />
-                                              </ButtonRedBorder>
-                                            </>
-                                          )}
-                                        </div>
+                                                >
+                                                  <TbTrash />
+                                                </ButtonRedBorder>
+                                              </>
+                                            )}
+                                          </div>
+                                        }
                                       </div>
                                     </td>
                                     <td className={`border-x border-b ${Lock ? "border-red-500" : "border-emerald-500"} px-6 py-6`}>

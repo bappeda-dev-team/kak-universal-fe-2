@@ -1,27 +1,12 @@
 "use client";
 
-import {
-  ButtonRed,
-  ButtonGreen,
-  ButtonRedBorder,
-  ButtonSkyBorder,
-  ButtonBlackBorder,
-} from "@/components/global/Button";
+import { ButtonRed, ButtonGreen, ButtonRedBorder, ButtonSkyBorder, ButtonBlackBorder } from "@/components/global/Button";
 import React, { useEffect, useState } from "react";
 import { LoadingClip } from "@/components/global/Loading";
 import { AlertNotification, AlertQuestion } from "@/components/global/Alert";
 import { TahunNull, OpdTahunNull } from "@/components/global/OpdTahunNull";
 import { getToken, getUser, getOpdTahun } from "@/components/lib/Cookie";
-import {
-  TbPencil,
-  TbTrash,
-  TbCirclePlus,
-  TbArrowBadgeDownFilled,
-  TbEyeClosed,
-  TbEye,
-  TbAlertCircle,
-  TbPrinter,
-} from "react-icons/tb";
+import { TbRefresh, TbPencil, TbTrash, TbCirclePlus, TbArrowBadgeDownFilled, TbEyeClosed, TbEye, TbAlertCircle, TbPrinter } from "react-icons/tb";
 import { ModalSasaranOpd } from "./ModalSasaranOpd";
 import { useCetakSasaranOpd } from "@/app/(main)/Renstra/sasaranopd/useCetakSasaranOpd";
 
@@ -40,6 +25,8 @@ interface Target {
 interface Indikator {
   id: string;
   indikator: string;
+  jenis_realisasi: string;
+  tipe_realisasi: string;
   definisi_operasional: string;
   rumus_perhitungan: string;
   sumber_data: string;
@@ -85,14 +72,7 @@ interface table {
   tahun_list: string[];
 }
 
-const Table: React.FC<table> = ({
-  tipe,
-  id_periode,
-  tahun_awal,
-  tahun_akhir,
-  jenis,
-  tahun_list,
-}) => {
+const Table: React.FC<table> = ({ tipe, id_periode, tahun_awal, tahun_akhir, jenis, tahun_list }) => {
   const [Sasaran, setSasaran] = useState<Sasaran[]>([]);
 
   const [PeriodeNotFound, setPeriodeNotFound] = useState<boolean | null>(null);
@@ -102,9 +82,7 @@ const Table: React.FC<table> = ({
 
   const [isOpenNewSasaran, setIsOpenNewSasaran] = useState<boolean>(false);
   const [isOpenEditSasaran, setIsOpenEditSasaran] = useState<boolean>(false);
-  const [PelaksanaOption, setPelaksanaOption] = useState<OptionTypeString[]>(
-    [],
-  );
+  const [PelaksanaOption, setPelaksanaOption] = useState<OptionTypeString[]>([]);
   const [IdSasaran, setIdSasaran] = useState<string>("");
   const [NamaPohon, setNamaPohon] = useState<string>("");
   const [IdPohon, setIdPohon] = useState<number>(0);
@@ -211,20 +189,10 @@ const Table: React.FC<table> = ({
       if (!response.ok) {
         alert("response !ok saat hapus data tujuan pemda");
       }
-      AlertNotification(
-        "Berhasil",
-        "Data Tujuan Pemda Berhasil Dihapus",
-        "success",
-        1000,
-      );
+      AlertNotification("Berhasil", "Data Tujuan Pemda Berhasil Dihapus", "success", 1000);
       setFetchTrigger((prev) => !prev);
     } catch (err) {
-      AlertNotification(
-        "Gagal",
-        "cek koneksi internet atau database server",
-        "error",
-        2000,
-      );
+      AlertNotification("Gagal", "cek koneksi internet atau database server", "error", 2000);
       console.error(err);
     }
   };
@@ -251,13 +219,7 @@ const Table: React.FC<table> = ({
     }
   };
 
-  const { cetakPdfSasaranOpd } = useCetakSasaranOpd(
-    Sasaran,
-    nama_opd,
-    tahun_awal,
-    tahun_akhir,
-    tahun_list,
-  );
+  const { cetakPdfSasaranOpd } = useCetakSasaranOpd(Sasaran, nama_opd, tahun_awal, tahun_akhir, tahun_list);
 
   const fetchOptionPelaksana = (pelaksana: Pelaksana[]) => {
     const data = pelaksana.map((item: Pelaksana) => ({
@@ -266,6 +228,9 @@ const Table: React.FC<table> = ({
     }));
     setPelaksanaOption(data);
   };
+  const refresh = () => {
+    setFetchTrigger((prev) => !prev)
+  }
   const handleModalNewSasaran = (tema: number, nama: string) => {
     if (isOpenNewSasaran) {
       setIsOpenNewSasaran(false);
@@ -337,6 +302,13 @@ const Table: React.FC<table> = ({
     <div>
       {tipe === "opd" && (
         <div className="flex items-center justify-between px-5 py-2 w-full">
+          <button
+            className="border p-1 rounded-full border-sky-600 text-sky-600 hover:bg-sky-100"
+            onClick={refresh}
+            title="Muat Ulang / Refresh"
+          >
+            <TbRefresh />
+          </button>
           <ButtonBlackBorder
             className="flex items-center gap-1"
             onClick={cetakPdfSasaranOpd}
@@ -350,74 +322,22 @@ const Table: React.FC<table> = ({
         <table className="w-full">
           <thead>
             <tr className="bg-emerald-500 text-white">
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-3 min-w-[50px] text-center"
-              >
-                No
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-3 min-w-[300px]"
-              >
-                Strategic OPD
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-3 min-w-[300px]"
-              >
-                Pemilik
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-3 min-w-[300px]"
-              >
-                Sasaran OPD
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-3 min-w-[300px]"
-              >
-                Tujuan OPD
-              </th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[50px] text-center">No</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[150px]">Strategic OPD</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[300px]">Pemilik</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[200px]">Sasaran OPD</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[200px]">Tujuan OPD</th>
               {tipe === "opd" && (
-                <th
-                  rowSpan={2}
-                  className="border-r border-b px-6 py-3 min-w-[100px]"
-                >
-                  Aksi
-                </th>
+                <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[100px]">Aksi</th>
               )}
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-3 min-w-[200px]"
-              >
-                Indikator
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-3 min-w-[300px]"
-              >
-                Definisi Operasional
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-3 min-w-[300px]"
-              >
-                Rumus Perhitungan
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-3 min-w-[200px]"
-              >
-                Sumber Data
-              </th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[200px]">Indikator</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[170px]">Jenis Realisasi</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[150px]">Tipe Realisasi</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[350px]">Definisi Operasional</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[300px]">Rumus Perhitungan</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-3 min-w-[250px]">Sumber Data</th>
               {tahun_list.map((item: any) => (
-                <th
-                  key={item}
-                  colSpan={2}
-                  className="border-l border-b px-6 py-3 min-w-[100px]"
-                >
+                <th key={item} colSpan={2} className="border-l border-b px-6 py-3 min-w-[100px]">
                   {item}
                 </th>
               ))}
@@ -425,92 +345,38 @@ const Table: React.FC<table> = ({
             <tr className="bg-emerald-500 text-white">
               {tahun_list.map((item: any) => (
                 <React.Fragment key={item}>
-                  <th className="border-l border-b px-6 py-3 min-w-[50px]">
-                    Target
-                  </th>
-                  <th className="border-l border-b px-6 py-3 min-w-[50px]">
-                    Satuan
-                  </th>
+                  <th className="border-l border-b px-6 py-3 min-w-[50px]">Target</th>
+                  <th className="border-l border-b px-6 py-3 min-w-[50px]">Satuan</th>
                 </React.Fragment>
               ))}
             </tr>
             <tr className="bg-emerald-500 text-white">
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[50px] text-center"
-              >
-                1
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[300px]"
-              >
-                2
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[300px]"
-              >
-                3
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[300px]"
-              >
-                4
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[300px]"
-              >
-                5
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[100px]"
-              >
-                6
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[200px]"
-              >
-                7
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[200px]"
-              >
-                8
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[200px]"
-              >
-                9
-              </th>
-              <th
-                rowSpan={2}
-                className="border-r border-b px-6 py-1 min-w-[200px]"
-              >
-                10
-              </th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1 min-w-[50px] text-center">1</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1">2</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1">3</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1">4</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1">5</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1">6</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1">7</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1">8</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1">9</th>
+              <th rowSpan={2} className="border-r border-b px-6 py-1">10</th>
             </tr>
             <tr className="bg-emerald-500 text-white">
-              <React.Fragment>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">11</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">12</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">13</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">14</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">15</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">16</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">17</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">18</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">19</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">20</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">21</th>
-                <th className="border-l border-b px-6 py-1 min-w-[50px]">22</th>
-              </React.Fragment>
+              <th className="border-l border-b px-6 py-1">11</th>
+              <th className="border-l border-b px-6 py-1">12</th>
+              <th className="border-l border-b px-6 py-1">13</th>
+              <th className="border-l border-b px-6 py-1">14</th>
+              <th className="border-l border-b px-6 py-1">15</th>
+              <th className="border-l border-b px-6 py-1">16</th>
+              <th className="border-l border-b px-6 py-1">17</th>
+              <th className="border-l border-b px-6 py-1">18</th>
+              <th className="border-l border-b px-6 py-1">19</th>
+              <th className="border-l border-b px-6 py-1">20</th>
+              <th className="border-l border-b px-6 py-1">21</th>
+              <th className="border-l border-b px-6 py-1">22</th>
+              <th className="border-l border-b px-6 py-1">23</th>
+              <th className="border-l border-b px-6 py-1">24</th>
             </tr>
           </thead>
           <tbody>
@@ -536,7 +402,6 @@ const Table: React.FC<table> = ({
 
                 const toggleHidden = async (id: number) => {
                   const isCurrentlyHidden = Hidden.includes(id);
-
                   await hiddenPohon(isCurrentlyHidden ? "DELETE" : "POST", id);
 
                   setHidden((prev) =>
@@ -545,7 +410,6 @@ const Table: React.FC<table> = ({
                       : [...prev, id],
                   );
                 };
-
                 const isHidden = Hidden.includes(data.id_pohon);
 
                 return (
@@ -553,15 +417,9 @@ const Table: React.FC<table> = ({
                     {isHidden ? (
                       <tr>
                         {/* NOMOR */}
-                        <td className="border-x border-b border-emerald-500 px-6 py-4 text-center">
-                          {index + 1}
-                        </td>
-
+                        <td className="border-x border-b border-emerald-500 px-6 py-4 text-center">{index + 1}</td>
                         {/* SEMUA KOLOM LAIN DIGABUNG */}
-                        <td
-                          colSpan={29}
-                          className="border-r border-b border-emerald-500 px-6 py-4 bg-red-400"
-                        >
+                        <td colSpan={29} className="border-r border-b border-emerald-500 px-6 py-4 bg-red-400">
                           <div className="flex items-center justify-start gap-3">
                             <div className="flex items-center gap-2 text-gray-700">
                               <TbAlertCircle className="text-white" />
@@ -569,12 +427,10 @@ const Table: React.FC<table> = ({
                                 {data.nama_pohon || "-"} -{" "}
                                 {data.tahun_pohon || ""}
                               </span>
-
                               <span className="italic text-sm text-white">
                                 Disembunyikan
                               </span>
                             </div>
-
                             <button
                               className="flex items-center gap-1 rounded-full p-1 px-3 bg-blue-400 text-white border border-blue-400 hover:bg-white hover:text-blue-400"
                               onClick={() => toggleHidden(data.id_pohon)}
@@ -590,17 +446,13 @@ const Table: React.FC<table> = ({
                         <tr className={`${isHidden && "bg-red-300"}`}>
                           <td
                             className="border-x border-b border-emerald-500 px-6 py-4 text-center"
-                            rowSpan={
-                              data.sasaran_opd.length === 0 ? 2 : TotalRow
-                            }
+                            rowSpan={data.sasaran_opd.length === 0 ? 2 : TotalRow}
                           >
                             {index + 1}
                           </td>
                           <td
                             className="border-r border-b border-emerald-500 px-6 py-4"
-                            rowSpan={
-                              data.sasaran_opd.length === 0 ? 2 : TotalRow
-                            }
+                            rowSpan={data.sasaran_opd.length === 0 ? 2 : TotalRow}
                           >
                             <div className="flex flex-col gap-2">
                               {data.nama_pohon || "-"} -{" "}
@@ -612,9 +464,7 @@ const Table: React.FC<table> = ({
                                       <>
                                         <button
                                           className="flex justify-between gap-1 rounded-full p-1 bg-blue-400 text-white border border-blue-400 hover:bg-white hover:text-blue-400 hover:border hover:border-blue-400"
-                                          onClick={() =>
-                                            toggleHidden(data.id_pohon)
-                                          }
+                                          onClick={() => toggleHidden(data.id_pohon)}
                                         >
                                           <div className="flex gap-1">
                                             <TbEye />
@@ -624,9 +474,7 @@ const Table: React.FC<table> = ({
                                         <button className="flex w-full justify-between gap-1 rounded-full p-1 border bg-black text-white">
                                           <div className="flex gap-1">
                                             <TbAlertCircle />
-                                            <p className="text-xs">
-                                              Disembunyikan
-                                            </p>
+                                            <p className="text-xs">Disembunyikan</p>
                                           </div>
                                         </button>
                                       </>
@@ -634,9 +482,7 @@ const Table: React.FC<table> = ({
                                       <>
                                         <button
                                           className="flex justify-between gap-1 rounded-full p-1 bg-red-400 text-white border border-red-400 hover:bg-white hover:text-red-400 hover:border hover:border-red-400"
-                                          onClick={() =>
-                                            toggleHidden(data.id_pohon)
-                                          }
+                                          onClick={() => toggleHidden(data.id_pohon)}
                                         >
                                           <div className="flex gap-1">
                                             <TbEyeClosed />
@@ -646,20 +492,13 @@ const Table: React.FC<table> = ({
                                         <button
                                           className="flex w-full justify-between gap-1 rounded-full p-1 bg-sky-500 text-white border border-sky-500 hover:bg-white hover:text-sky-500 hover:border hover:border-sky-500"
                                           onClick={() => {
-                                            handleModalNewSasaran(
-                                              data.id_pohon,
-                                              data.nama_pohon,
-                                            );
-                                            fetchOptionPelaksana(
-                                              data.pelaksana,
-                                            );
+                                            handleModalNewSasaran(data.id_pohon, data.nama_pohon,);
+                                            fetchOptionPelaksana(data.pelaksana,);
                                           }}
                                         >
                                           <div className="flex gap-1">
                                             <TbCirclePlus />
-                                            <p className="text-xs">
-                                              Tambah Sasaran
-                                            </p>
+                                            <p className="text-xs">Tambah Sasaran</p>
                                           </div>
                                           <TbArrowBadgeDownFilled className="-rotate-90" />
                                         </button>
@@ -672,22 +511,13 @@ const Table: React.FC<table> = ({
                           </td>
                           <td
                             className="border-r border-b border-emerald-500 px-6 py-4"
-                            rowSpan={
-                              data.sasaran_opd.length === 0 ? 2 : TotalRow
-                            }
+                            rowSpan={data.sasaran_opd.length === 0 ? 2 : TotalRow}
                           >
                             {data.pelaksana.length == 0 ? (
-                              <p className="text-red-500">
-                                Pelaksana Belum Di Pilih
-                              </p>
+                              <p className="text-red-500">Pelaksana Belum Di Pilih</p>
                             ) : (
                               data.pelaksana.map((p: Pelaksana) => (
-                                <p
-                                  key={p.id}
-                                  className="flex flex-col justify-center gap-1"
-                                >
-                                  {p.nama_pegawai} ({p.nip})
-                                </p>
+                                <p key={p.id} className="flex flex-col justify-center gap-1">{p.nama_pegawai} ({p.nip})</p>
                               ))
                             )}
                           </td>
@@ -698,54 +528,32 @@ const Table: React.FC<table> = ({
                               <tr>
                                 <td
                                   className="border-x border-b border-emerald-500 px-6 py-6 h-[150px]"
-                                  rowSpan={
-                                    item.indikator.length !== 0
-                                      ? item.indikator.length + 1
-                                      : 2
-                                  }
+                                  rowSpan={item.indikator.length !== 0 ? item.indikator.length + 1 : 2}
                                 >
                                   <div className="flex flex-col items-center gap-3">
                                     {item.nama_sasaran_opd || "-"}
-                                    {/* <div className="flex items-center gap-1 py-1 px-3 rounded-xl bg-red-300 text-red-700">
-                                                                    <TbEyeClosed />
-                                                                    disembunyikan
-                                                                </div> */}
                                   </div>
                                 </td>
                                 <td
                                   className="border-x border-b border-emerald-500 px-6 py-6 h-[150px]"
-                                  rowSpan={
-                                    item.indikator.length !== 0
-                                      ? item.indikator.length + 1
-                                      : 2
-                                  }
+                                  rowSpan={item.indikator.length !== 0 ? item.indikator.length + 1 : 2}
                                 >
                                   {item.nama_tujuan_opd ? (
                                     <p>{item.nama_tujuan_opd || "-"}</p>
                                   ) : (
-                                    <p className="italic text-red-300 font-thin">
-                                      tujuan opd belum di pilih
-                                    </p>
+                                    <p className="italic text-red-300 font-thin">tujuan opd belum di pilih</p>
                                   )}
                                 </td>
                                 {tipe === "opd" && (
                                   <td
                                     className="border-x border-b border-emerald-500 px-6 py-6"
-                                    rowSpan={
-                                      item.indikator.length !== 0
-                                        ? item.indikator.length + 1
-                                        : 2
-                                    }
+                                    rowSpan={item.indikator.length !== 0 ? item.indikator.length + 1 : 2}
                                   >
                                     <div className="flex flex-col justify-center items-center gap-2">
                                       <ButtonGreen
                                         className="flex items-center gap-1 w-full"
                                         onClick={() => {
-                                          handleModalEditSasaran(
-                                            item.id,
-                                            data.id_pohon,
-                                            data.nama_pohon,
-                                          );
+                                          handleModalEditSasaran(item.id, data.id_pohon, data.nama_pohon,);
                                           fetchOptionPelaksana(data.pelaksana);
                                         }}
                                       >
@@ -755,13 +563,7 @@ const Table: React.FC<table> = ({
                                       <ButtonRed
                                         className="flex items-center gap-1 w-full"
                                         onClick={() => {
-                                          AlertQuestion(
-                                            "Hapus?",
-                                            "Hapus Sasaran Pemda yang dipilih?",
-                                            "question",
-                                            "Hapus",
-                                            "Batal",
-                                          ).then((result) => {
+                                          AlertQuestion("Hapus?", "Hapus Sasaran Pemda yang dipilih?", "question", "Hapus", "Batal").then((result) => {
                                             if (result.isConfirmed) {
                                               hapusSasaranOpd(item.id);
                                             }
@@ -794,6 +596,12 @@ const Table: React.FC<table> = ({
                                       {i.indikator || "-"}
                                     </td>
                                     <td className="border-x border-b border-emerald-500 px-6 py-6">
+                                      {i.jenis_realisasi || "-"}
+                                    </td>
+                                    <td className="border-x border-b border-emerald-500 px-6 py-6">
+                                      {i.tipe_realisasi || "-"}
+                                    </td>
+                                    <td className="border-x border-b border-emerald-500 px-6 py-6">
                                       {i.definisi_operasional || "-"}
                                     </td>
                                     <td className="border-x border-b border-emerald-500 px-6 py-6">
@@ -802,29 +610,19 @@ const Table: React.FC<table> = ({
                                     <td className="border-x border-b border-emerald-500 px-6 py-6">
                                       {i.sumber_data || "-"}
                                     </td>
-                                    {i.target.length === 0
-                                      ? [...Array(6)].map(
-                                          (_, em_index: number) => (
-                                            <React.Fragment key={em_index}>
-                                              <td className="border-x border-b border-emerald-500 px-6 py-6 text-center">
-                                                -
-                                              </td>
-                                              <td className="border-x border-b border-emerald-500 px-6 py-6 text-center">
-                                                -
-                                              </td>
-                                            </React.Fragment>
-                                          ),
-                                        )
-                                      : i.target.map((t: Target) => (
-                                          <React.Fragment key={t.id}>
-                                            <td className="border-x border-b border-emerald-500 px-6 py-6 text-center">
-                                              {t.target || "-"}
-                                            </td>
-                                            <td className="border-x border-b border-emerald-500 px-6 py-6 text-center">
-                                              {t.satuan || "-"}
-                                            </td>
-                                          </React.Fragment>
-                                        ))}
+                                    {tahun_list.map((tahunItem: string) => {
+                                      const t = i.target.find((target: Target) => target.tahun === tahunItem);
+                                      return (
+                                        <React.Fragment key={tahunItem}>
+                                          <td className="border-x border-b border-emerald-500 px-6 py-6 text-center">
+                                            {t?.target || "-"}
+                                          </td>
+                                          <td className="border-x border-b border-emerald-500 px-6 py-6 text-center">
+                                            {t?.satuan || "-"}
+                                          </td>
+                                        </React.Fragment>
+                                      );
+                                    })}
                                   </tr>
                                 ))
                               )}
@@ -849,42 +647,42 @@ const Table: React.FC<table> = ({
           </tbody>
         </table>
         {/* MODAL NEW SASARAN */}
-        <ModalSasaranOpd
-          metode="baru"
-          id_pohon={IdPohon}
-          nama_pohon={NamaPohon}
-          tahun={Tahun?.value}
-          tahun_list={tahun_list}
-          periode={id_periode}
-          tahun_awal={tahun_awal}
-          tahun_akhir={tahun_akhir}
-          jenis_periode={jenis}
-          kode_opd={
-            User?.roles == "super_admin" ? SelectedOpd?.value : User?.kode_opd
-          }
-          isOpen={isOpenNewSasaran}
-          onClose={() => handleModalNewSasaran(0, "")}
-          onSuccess={() => setFetchTrigger((prev) => !prev)}
-        />
+        {isOpenNewSasaran &&
+          <ModalSasaranOpd
+            metode="baru"
+            id_pohon={IdPohon}
+            nama_pohon={NamaPohon}
+            tahun={Tahun?.value}
+            tahun_list={tahun_list}
+            periode={id_periode}
+            tahun_awal={tahun_awal}
+            tahun_akhir={tahun_akhir}
+            jenis_periode={jenis}
+            kode_opd={User?.roles == "super_admin" ? SelectedOpd?.value : User?.kode_opd}
+            isOpen={isOpenNewSasaran}
+            onClose={() => handleModalNewSasaran(0, "")}
+            onSuccess={() => setFetchTrigger((prev) => !prev)}
+          />
+        }
         {/* MODAL EDIT SASARAN */}
-        <ModalSasaranOpd
-          metode="lama"
-          nama_pohon={NamaPohon}
-          id_pohon={IdPohon}
-          id={IdSasaran}
-          tahun={Tahun?.value}
-          tahun_list={tahun_list}
-          periode={id_periode}
-          tahun_awal={tahun_awal}
-          tahun_akhir={tahun_akhir}
-          kode_opd={
-            User?.roles == "super_admin" ? SelectedOpd?.value : User?.kode_opd
-          }
-          jenis_periode={jenis}
-          isOpen={isOpenEditSasaran}
-          onClose={() => handleModalEditSasaran("", 0, "")}
-          onSuccess={() => setFetchTrigger((prev) => !prev)}
-        />
+        {isOpenEditSasaran &&
+          <ModalSasaranOpd
+            metode="lama"
+            nama_pohon={NamaPohon}
+            id_pohon={IdPohon}
+            id={IdSasaran}
+            tahun={Tahun?.value}
+            tahun_list={tahun_list}
+            periode={id_periode}
+            tahun_awal={tahun_awal}
+            tahun_akhir={tahun_akhir}
+            kode_opd={User?.roles == "super_admin" ? SelectedOpd?.value : User?.kode_opd}
+            jenis_periode={jenis}
+            isOpen={isOpenEditSasaran}
+            onClose={() => handleModalEditSasaran("", 0, "")}
+            onSuccess={() => setFetchTrigger((prev) => !prev)}
+          />
+        }
       </div>
     </div>
   );
