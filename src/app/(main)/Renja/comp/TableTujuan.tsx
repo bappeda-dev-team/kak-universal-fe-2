@@ -422,6 +422,7 @@ const TableTujuan: React.FC<Table> = ({ kode_opd, tahun, menu }) => {
                     onSuccess={handleFetchTrigger}
                     menu={menu}
                     metode={JenisModal}
+                    fitur="tujuan_opd"
                 />
             }
         </>

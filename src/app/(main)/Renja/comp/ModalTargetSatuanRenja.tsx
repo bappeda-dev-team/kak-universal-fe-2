@@ -50,10 +50,11 @@ interface modal {
     indikator: Indikator | null;
     tahun: string;
     metode: "edit" | "tambah";
+    fitur: "tujuan_opd" | "sasaran_opd" | "tujuan_pemda" | "sasaran_pemda";
     onSuccess(): void;
 }
 
-export const ModalTargetSatuanRenja: React.FC<modal> = ({ isOpen, onClose, tahun, indikator, target_awal, target_edit, menu, onSuccess, metode }) => {
+export const ModalTargetSatuanRenja: React.FC<modal> = ({ isOpen, onClose, tahun, fitur, indikator, target_awal, target_edit, menu, onSuccess, metode }) => {
 
     const { branding } = useBrandingContext();
     const { control, handleSubmit, reset, formState: { errors } } = useForm<FormValue>({
@@ -133,9 +134,9 @@ export const ModalTargetSatuanRenja: React.FC<modal> = ({ isOpen, onClose, tahun
             setProses(true);
             let url = ""
             if (metode === "tambah") {
-                url = `tujuan_opd/${menu}/target/create`
+                url = `${fitur}/${menu}/target/create`
             } else {
-                url = `tujuan_opd/${menu}/target/update`
+                url = `${fitur}/${menu}/target/update`
             }
             const response = await fetch(`${branding?.api_perencanaan}/${url}`, {
                 method: metode === "tambah" ? "POST" : "PUT",
