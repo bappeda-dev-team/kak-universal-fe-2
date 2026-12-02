@@ -280,7 +280,6 @@ const TableTujuan: React.FC<table> = ({ tahun, menu }) => {
                                                                                 handleModal(i, "edit", i.target_rankhir, i.target_penetapan)
                                                                             }
                                                                         }
-
                                                                     }}
                                                                     disabled={menu === "ranwal" || Lock}
                                                                 >
