@@ -5,6 +5,7 @@ import Table from "@/components/pages/tujuanopd/Table";
 import { getToken, getPeriode, setCookie } from "@/components/lib/Cookie";
 import { useState, useEffect } from "react";
 import Select from 'react-select';
+import { TbArrowUp } from "react-icons/tb";
 
 interface Periode {
     value: number;
@@ -76,8 +77,8 @@ const TujuanOpd = () => {
                 <p className="mr-1">/ Tujuan OPD</p>
             </div>
             <div className="mt-3 rounded-xl shadow-lg border">
-                <div className="flex items-center justify-between border-b px-5 py-5">
-                    <div className="flex flex-wrap items-end">
+                <div className="grid grid-flow-row sm:grid-flow-col border-b px-5 py-5">
+                    <div className="flex items-end">
                         <h1 className="uppercase font-bold">Tujuan OPD</h1>
                         <h1 className="uppercase font-bold ml-1">(Periode {Periode?.tahun_awal} - {Periode?.tahun_akhir})</h1>
                     </div>
@@ -115,8 +116,9 @@ const TujuanOpd = () => {
                         tahun_list={Periode?.tahun_list ? Periode?.tahun_list : []}
                     />
                     :
-                    <div className="m-5">
-                        <h1>Pilih Periode terlebih dahulu</h1>
+                    <div className="grid grid-flow-col justify-between m-5">
+                        <h1 className="font-semibold text-yellow-700">Pilih Periode terlebih dahulu</h1>
+                        <TbArrowUp size={20} className="animate-pulse text-yellow-700 border-2 border-yellow-700 p-1 rounded-full"/>
                     </div>
                 }
             </div>

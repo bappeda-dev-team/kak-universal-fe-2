@@ -30,7 +30,6 @@ interface modal {
     fetchTrigger: () => void;
     jenis: "ranwal" | "rankhir" | "penetapan";
     metode: "edit" | "tambah"
-
 }
 
 export const ModalTargetTujuanRKPD: React.FC<modal> = ({ tahun, isOpen, onClose, indikator, target_awal, target_edit, jenis, fetchTrigger, metode }) => {
