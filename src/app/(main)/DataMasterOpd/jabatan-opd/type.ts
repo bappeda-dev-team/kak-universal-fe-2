@@ -6,6 +6,7 @@ export interface GetResponseFindallJabatan {
     nama_jabatan: string;
     operasional_daerah: {
         kode_opd: string;
+        nama_opd: string;
     };
     kelas_jabatan: string;
     jenis_jabatan: string;
@@ -20,4 +21,6 @@ export interface FormValue {
     kode_opd: OptionTypeString | null;
     nama_jabatan: string;
     kode_jabatan: string;
+    jabatan_ke: number | string;
+    orang_ke: number | string;
 }

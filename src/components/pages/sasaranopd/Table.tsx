@@ -9,17 +9,18 @@ import { getToken, getUser, getOpdTahun } from "@/components/lib/Cookie";
 import { TbRefresh, TbPencil, TbTrash, TbCirclePlus, TbArrowBadgeDownFilled, TbEyeClosed, TbEye, TbAlertCircle, TbPrinter } from "react-icons/tb";
 import { ModalSasaranOpd } from "./ModalSasaranOpd";
 import { useCetakSasaranOpd } from "@/app/(main)/Renstra/sasaranopd/useCetakSasaranOpd";
+import { useBrandingContext } from "@/context/BrandingContext";
 
 interface OptionTypeString {
-  value: string;
-  label: string;
+    value: string;
+    label: string;
 }
 
 interface Target {
-  id: string;
-  target: string;
-  satuan: string;
-  tahun: string;
+    id: string;
+    target: string;
+    satuan: string;
+    tahun: string;
 }
 
 interface Indikator {
@@ -34,42 +35,42 @@ interface Indikator {
 }
 
 interface Pelaksana {
-  id: string;
-  pegawai_id: string;
-  nip: string;
-  nama_pegawai: string;
+    id: string;
+    pegawai_id: string;
+    nip: string;
+    nama_pegawai: string;
 }
 
 interface SasaranOpd {
-  id: string;
-  tahun_awal: string;
-  tahun_akhir: string;
-  jenis_periode: string;
-  nama_sasaran_opd: string;
-  id_tujuan_opd: number;
-  nama_tujuan_opd: string;
-  nip: string;
-  indikator: Indikator[];
+    id: string;
+    tahun_awal: string;
+    tahun_akhir: string;
+    jenis_periode: string;
+    nama_sasaran_opd: string;
+    id_tujuan_opd: number;
+    nama_tujuan_opd: string;
+    nip: string;
+    indikator: Indikator[];
 }
 
 interface Sasaran {
-  id_pohon: number;
-  nama_pohon: string;
-  jenis_pohon: string;
-  tahun_pohon: string;
-  level_pohon: number;
-  sasaran_opd: SasaranOpd[];
-  pelaksana: Pelaksana[];
-  is_hide: boolean;
+    id_pohon: number;
+    nama_pohon: string;
+    jenis_pohon: string;
+    tahun_pohon: string;
+    level_pohon: number;
+    sasaran_opd: SasaranOpd[];
+    pelaksana: Pelaksana[];
+    is_hide: boolean;
 }
 
 interface table {
-  tipe: "laporan" | "opd";
-  id_periode: number;
-  tahun_awal: string;
-  tahun_akhir: string;
-  jenis: string;
-  tahun_list: string[];
+    tipe: "laporan" | "opd";
+    id_periode: number;
+    tahun_awal: string;
+    tahun_akhir: string;
+    jenis: string;
+    tahun_list: string[];
 }
 
 const Table: React.FC<table> = ({ tipe, id_periode, tahun_awal, tahun_akhir, jenis, tahun_list }) => {
@@ -151,25 +152,118 @@ const Table: React.FC<table> = ({ tipe, id_periode, tahun_awal, tahun_akhir, jen
           setSasaran(data);
           setError(false);
         } else {
-          setDataNull(false);
-          setSasaran([]);
-          setError(true);
-          console.log(result.data);
+            url = `sasaran_opd/renstra/${User?.kode_opd}/${tahun_awal}/${tahun_akhir}/${jenis}`;
         }
-      } catch (err) {
-        setError(true);
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
+        const tahun_aktif = branding.tahun?.value
+
+        const fetchSasaranOpd = async () => {
+            setLoading(true);
+            try {
+                const response = await fetch(`${API_URL}/${url}?tahun_aktif=${tahun_aktif}`, {
+                    headers: {
+                        Authorization: `${token}`,
+                        "Content-Type": "application/json",
+                    },
+                });
+                const result = await response.json();
+                const data = result.data;
+                // console.log(data);
+                if (data.length == 0) {
+                    setDataNull(true);
+                    setSasaran([]);
+                } else if (result.code == 500) {
+                    setPeriodeNotFound(true);
+                    setSasaran([]);
+                    console.log(result.data);
+                } else if (result.code == 200 || result.code == 201) {
+                    setDataNull(false);
+                    setSasaran(data);
+                    setError(false);
+                } else {
+                    setDataNull(false);
+                    setSasaran([]);
+                    setError(true);
+                    console.log(result.data);
+                }
+            } catch (err) {
+                setError(true);
+                console.error(err);
+            } finally {
+                setLoading(false);
+            }
+        };
+        if (User?.roles !== undefined) {
+            fetchSasaranOpd();
+        }
+    }, [token, User, FetchTrigger, tahun_awal, tahun_akhir, jenis, SelectedOpd]);
+    useEffect(() => {
+        const hiddenIds = Sasaran.filter((item) => item.is_hide === true).map(
+            (item) => item.id_pohon,
+        );
+
+        setHidden(hiddenIds);
+    }, [Sasaran]);
+
+    const hapusSasaranOpd = async (id: string) => {
+        const API_URL = process.env.NEXT_PUBLIC_API_URL;
+        // console.log(id);
+        try {
+            const response = await fetch(`${API_URL}/sasaran_opd/delete/${id}`, {
+                method: "DELETE",
+                headers: {
+                    Authorization: `${token}`,
+                    "Content-Type": "application/json",
+                },
+            });
+            if (!response.ok) {
+                alert("response !ok saat hapus data tujuan pemda");
+            }
+            AlertNotification(
+                "Berhasil",
+                "Data Tujuan Pemda Berhasil Dihapus",
+                "success",
+                1000,
+            );
+            setFetchTrigger((prev) => !prev);
+        } catch (err) {
+            AlertNotification(
+                "Gagal",
+                "cek koneksi internet atau database server",
+                "error",
+                2000,
+            );
+            console.error(err);
+        }
     };
-    if (User?.roles !== undefined) {
-      fetchSasaranOpd();
-    }
-  }, [token, User, FetchTrigger, tahun_awal, tahun_akhir, jenis, SelectedOpd]);
-  useEffect(() => {
-    const hiddenIds = Sasaran.filter((item) => item.is_hide === true).map(
-      (item) => item.id_pohon,
+
+    const hiddenPohon = async (method: "POST" | "DELETE", id: number) => {
+        const API_URL = process.env.NEXT_PUBLIC_API_URL;
+        let url = "";
+        if (method === "DELETE") {
+            url = `sasaran_opd/unhide/${id}`;
+        } else {
+            url = `sasaran_opd/hide/${id}`;
+        }
+        try {
+            const response = await fetch(`${API_URL}/${url}`, {
+                method: method,
+                headers: {
+                    Authorization: `${token}`,
+                    "Content-Type": "application/json",
+                },
+            });
+        } catch (err) {
+            alert(err);
+            console.error(err);
+        }
+    };
+
+    const { cetakPdfSasaranOpd } = useCetakSasaranOpd(
+        Sasaran,
+        nama_opd,
+        tahun_awal,
+        tahun_akhir,
+        tahun_list,
     );
 
     setHidden(hiddenIds);
@@ -254,24 +348,7 @@ const Table: React.FC<table> = ({ tipe, id_periode, tahun_awal, tahun_akhir, jen
       setIdPohon(tema);
       setNamaPohon(nama);
     }
-  };
 
-  if (Loading) {
-    return (
-      <div className="border p-5 rounded-xl shadow-xl">
-        <LoadingClip className="mx-5 py-5" />
-      </div>
-    );
-  } else if (Error) {
-    return (
-      <div className="border p-5 rounded-xl shadow-xl">
-        <h1 className="text-red-500 font-bold mx-5 py-5">
-          Error, Periksa koneksi internet atau database server, jika error masih
-          berlanjut hubungi tim developer
-        </h1>
-      </div>
-    );
-  } else if (PeriodeNotFound && Tahun?.value != undefined) {
     return (
       <div className="flex flex-col gap-3 border p-5 rounded-xl shadow-xl">
         <h1 className="text-yellow-500 font-base mx-5">
