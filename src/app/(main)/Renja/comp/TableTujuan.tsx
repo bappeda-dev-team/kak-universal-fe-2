@@ -340,7 +340,7 @@ const TableTujuan: React.FC<Table> = ({ kode_opd, tahun, menu }) => {
                                                                 <td className={`border-x border-b ${Lock ? "border-red-500" : "border-emerald-500"} px-6 py-6`}>{i.rumus_perhitungan || "-"}</td>
                                                                 <td className={`border-x border-b ${Lock ? "border-red-500" : "border-emerald-500"} px-6 py-6`}>{i.sumber_data || "-"}</td>
                                                                 {menu != "ranwal" &&
-                                                                    <td className={`border-x border-b ${Lock ? "border-red-500" : "border-emerald-500"} px-6 py-6 h-full`} rowSpan={item.indikator.length !== 0 ? item.indikator.length + 1 : 2}>
+                                                                    <td className={`border-x border-b ${Lock ? "border-red-500" : "border-emerald-500"} px-6 py-6 h-full`}>
                                                                         <div className="flex justify-center">
                                                                             <ButtonSkyBorder
                                                                                 className="flex items-center gap-1"
