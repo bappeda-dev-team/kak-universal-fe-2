@@ -837,7 +837,7 @@ export const TrMatrix: React.FC<Tr> = ({ jenis, type, tahun, nama, kode_opd, kod
                                             >
                                                 <TbPencil size={14} />
                                             </button>
-                                            {/* <button
+                                            <button
                                                 type="button"
                                                 onClick={() => AlertQuestion("Hapus", "Hapus indikator beserta semua target (tidak termasuk pagu) ?", "question", "Hapus", "Batal").then((resp) => {
                                                     if (resp.isConfirmed) {
@@ -849,7 +849,6 @@ export const TrMatrix: React.FC<Tr> = ({ jenis, type, tahun, nama, kode_opd, kod
                                             >
                                               <TbTrash size={14} />
                                             </button>
-                                            */}
                                         </div>
                                     </div>
                                 </td>
