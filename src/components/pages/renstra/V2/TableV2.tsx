@@ -828,7 +828,7 @@ export const TrMatrix: React.FC<Tr> = ({ jenis, type, tahun, nama, kode_opd, kod
                                 <td className={`border-r border-b border-slate-400 px-6 py-4 w-full`}>
                                     <div className="flex items-center justify-between gap-2">
                                         <span>{d.indikator || ""}</span>
-                                        {/* <div className="flex flex-col items-center gap-1">
+                                        <div className="flex flex-col items-center gap-1">
                                             <button
                                                 type="button"
                                                 onClick={() => handleModalEditIndikator(d)}
@@ -837,7 +837,7 @@ export const TrMatrix: React.FC<Tr> = ({ jenis, type, tahun, nama, kode_opd, kod
                                             >
                                                 <TbPencil size={14} />
                                             </button>
-                                            <button
+                                            {/* <button
                                                 type="button"
                                                 onClick={() => AlertQuestion("Hapus", "Hapus indikator beserta semua target (tidak termasuk pagu) ?", "question", "Hapus", "Batal").then((resp) => {
                                                     if (resp.isConfirmed) {
@@ -847,9 +847,10 @@ export const TrMatrix: React.FC<Tr> = ({ jenis, type, tahun, nama, kode_opd, kod
                                                 className="text-red-500 border border-red-300 hover:text-red-700 p-1 rounded-full hover:bg-red-100 transition-colors shrink-0"
                                                 title="Hapus Indikator"
                                             >
-                                                <TbTrash size={14} />
+                                              <TbTrash size={14} />
                                             </button>
-                                        </div> */}
+                                            */}
+                                        </div>
                                     </div>
                                 </td>
                                 {/* Aksi dilebur menjadi satu kotak menutupi semua baris indikator */}
