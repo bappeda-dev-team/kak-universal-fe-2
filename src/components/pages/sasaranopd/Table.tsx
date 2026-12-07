@@ -9,6 +9,7 @@ import { getToken, getUser, getOpdTahun } from "@/components/lib/Cookie";
 import { TbRefresh, TbPencil, TbTrash, TbCirclePlus, TbArrowBadgeDownFilled, TbEyeClosed, TbEye, TbAlertCircle, TbPrinter } from "react-icons/tb";
 import { ModalSasaranOpd } from "./ModalSasaranOpd";
 import { useCetakSasaranOpd } from "@/app/(main)/Renstra/sasaranopd/useCetakSasaranOpd";
+import { useBrandingContext } from "@/context/BrandingContext";
 
 interface OptionTypeString {
   value: string;
@@ -119,6 +120,8 @@ const Table: React.FC<table> = ({ tipe, id_periode, tahun_awal, tahun_akhir, jen
   const nama_opd =
     User?.roles == "super_admin" ? SelectedOpd?.label : User?.nama_opd;
 
+  const { branding } = useBrandingContext();
+
   useEffect(() => {
     const API_URL = process.env.NEXT_PUBLIC_API_URL;
     let url = "";
@@ -127,10 +130,11 @@ const Table: React.FC<table> = ({ tipe, id_periode, tahun_awal, tahun_akhir, jen
     } else {
       url = `sasaran_opd/renstra/${User?.kode_opd}/${tahun_awal}/${tahun_akhir}/${jenis}`;
     }
+    const tahun_aktif = branding.tahun?.value
     const fetchSasaranOpd = async () => {
       setLoading(true);
       try {
-        const response = await fetch(`${API_URL}/${url}`, {
+        const response = await fetch(`${API_URL}/${url}?tahun_aktif=${tahun_aktif}`, {
           headers: {
             Authorization: `${token}`,
             "Content-Type": "application/json",
