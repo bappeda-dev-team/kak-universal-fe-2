@@ -123,14 +123,14 @@ export const ModalTujuanOpd: React.FC<modal> = ({ isOpen, onClose, id, kode_opd,
                 const indikatorData = hasil.indikator?.map((item: indikator) => ({
                     id: item.id, // Sesuai dengan struktur API
                     indikator: item.indikator,
-                    jenis_realisasi: {
-                        label: item.tipe_realisasi,
-                        value: item.tipe_realisasi,
-                    },
-                    tipe_realisasi: {
-                        label: item.jenis_realisasi,
-                        value: item.jenis_realisasi,
-                    },
+                    // jenis_realisasi: {
+                    //     label: item.tipe_realisasi,
+                    //     value: item.tipe_realisasi,
+                    // },
+                    // tipe_realisasi: {
+                    //     label: item.jenis_realisasi,
+                    //     value: item.jenis_realisasi,
+                    // },
                     rumus_perhitungan: item.rumus_perhitungan,
                     definisi_operasional: item.definisi_operasional,
                     sumber_data: item.sumber_data,
@@ -232,8 +232,6 @@ export const ModalTujuanOpd: React.FC<modal> = ({ isOpen, onClose, id, kode_opd,
             tujuan: TujuanOpd,
             indikator: data.indikator.map((ind) => ({
                 indikator: ind.indikator,
-                tipe_realisasi: ind.tipe_realisasi?.value,
-                jenis_realisasi: ind.jenis_realisasi?.value,
                 definisi_operasional: ind.definisi_operasional,
                 rumus_perhitungan: ind.rumus_perhitungan,
                 sumber_data: ind.sumber_data,
@@ -255,8 +253,6 @@ export const ModalTujuanOpd: React.FC<modal> = ({ isOpen, onClose, id, kode_opd,
             tahun_akhir: String(tahun_akhir),
             indikator: data.indikator.map((ind) => ({
                 indikator: ind.indikator,
-                tipe_realisasi: ind.tipe_realisasi,
-                jenis_realisasi: ind.jenis_realisasi,
                 definisi_operasional: ind.definisi_operasional,
                 rumus_perhitungan: ind.rumus_perhitungan,
                 sumber_data: ind.sumber_data,
@@ -461,68 +457,6 @@ export const ModalTujuanOpd: React.FC<modal> = ({ isOpen, onClose, id, kode_opd,
                                                     {...field}
                                                     className="border px-4 py-2 rounded-lg"
                                                     placeholder={`Masukkan nama indikator ${index + 1}`}
-                                                />
-                                            </div>
-                                        )}
-                                    />
-                                </div>
-                                <div className="flex flex-col border border-gray-200 my-2 py-2 px-2 rounded-lg">
-                                    <Controller
-                                        name={`indikator.${index}.tipe_realisasi`}
-                                        control={control}
-                                        defaultValue={field.tipe_realisasi}
-                                        render={({ field }) => (
-                                            <div className="flex flex-col py-3">
-                                                <label className="uppercase text-xs font-bold text-gray-700 mb-2">
-                                                    Tipe Realisasi :
-                                                </label>
-                                                <Select
-                                                    {...field}
-                                                    placeholder="Pilih Tipe Realisasi"
-                                                    options={TipeRealisasiOption}
-                                                    isSearchable
-                                                    isClearable
-                                                    onChange={(option: any) => {
-                                                        field.onChange(option);
-                                                        setTujuanOpd(option);
-                                                    }}
-                                                    styles={{
-                                                        control: (baseStyles: any) => ({
-                                                            ...baseStyles,
-                                                            borderRadius: '8px',
-                                                        })
-                                                    }}
-                                                />
-                                            </div>
-                                        )}
-                                    />
-                                </div>
-                                <div className="flex flex-col border border-gray-200 my-2 py-2 px-2 rounded-lg">
-                                    <Controller
-                                        name={`indikator.${index}.jenis_realisasi`}
-                                        control={control}
-                                        defaultValue={field.jenis_realisasi}
-                                        render={({ field }) => (
-                                            <div className="flex flex-col py-3">
-                                                <label className="uppercase text-xs font-bold text-gray-700 mb-2">
-                                                    Jenis Realisasi :
-                                                </label>
-                                                <Select
-                                                    {...field}
-                                                    placeholder="Pilih Jenis Realisasi"
-                                                    options={JenisRealisasiOption}
-                                                    isSearchable
-                                                    isClearable
-                                                    onChange={(option: any) => {
-                                                        field.onChange(option);
-                                                        setTujuanOpd(option);
-                                                    }}
-                                                    styles={{
-                                                        control: (baseStyles: any) => ({
-                                                            ...baseStyles,
-                                                            borderRadius: '8px',
-                                                        })
-                                                    }}
                                                 />
                                             </div>
                                         )}
