@@ -365,7 +365,7 @@ const Table: React.FC<table> = ({ tipe, id_periode, tahun_awal, tahun_akhir, jen
                     <tbody>
                         {DataNull ? (
                             <tr>
-                                <td className="px-6 py-3" colSpan={22}>
+                                <td className="px-6 py-3" colSpan={TOTAL_COLS}>
                                     Data kosong / Strategic OPD Belum di tambahkan
                                 </td>
                             </tr>

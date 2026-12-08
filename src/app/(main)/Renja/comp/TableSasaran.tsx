@@ -443,30 +443,27 @@ const TableSasaran: React.FC<table> = ({ kode_opd, tahun, menu }) => {
                                                                                 </div>
                                                                             </td>
                                                                         }
-                                                                        {i.target_ranwal &&
-                                                                            i.target_ranwal.map((t: Target, t_index: number) => (
-                                                                                <React.Fragment key={t_index}>
-                                                                                    <td className="border-r border-b border-emerald-500 px-6 py-4 text-center">{t.target || "-"}</td>
-                                                                                    <td className="border-r border-b border-emerald-500 px-6 py-4">{t.satuan || "-"}</td>
-                                                                                </React.Fragment>
-                                                                            ))
-                                                                        }
-                                                                        {i.target_rankhir &&
-                                                                            i.target_rankhir.map((t: Target, t_index: number) => (
-                                                                                <React.Fragment key={t_index}>
-                                                                                    <td className="border-r border-b border-emerald-500 px-6 py-4 text-center">{t.target || "-"}</td>
-                                                                                    <td className="border-r border-b border-emerald-500 px-6 py-4">{t.satuan || "-"}</td>
-                                                                                </React.Fragment>
-                                                                            ))
-                                                                        }
-                                                                        {i.target_penetapan &&
-                                                                            i.target_penetapan.map((t: Target, t_index: number) => (
-                                                                                <React.Fragment key={t_index}>
-                                                                                    <td className="border-r border-b border-emerald-500 px-6 py-4 text-center">{t.target || "-"}</td>
-                                                                                    <td className="border-r border-b border-emerald-500 px-6 py-4">{t.satuan || "-"}</td>
-                                                                                </React.Fragment>
-                                                                            ))
-                                                                        }
+                                                                        {({
+                                                                            ranwal: [i.target_ranwal],
+                                                                            rankhir: [i.target_ranwal, i.target_rankhir],
+                                                                            penetapan: [i.target_rankhir, i.target_penetapan],
+                                                                        }[menu] ?? []).map((targets, index) => (
+                                                                            <React.Fragment key={index}>
+                                                                                {(targets?.length
+                                                                                    ? targets
+                                                                                    : [{ target: "-", satuan: "-" }]
+                                                                                ).map((t, t_index) => (
+                                                                                    <React.Fragment key={t_index}>
+                                                                                        <td className="border-r border-b border-emerald-500 px-6 py-4 text-center">
+                                                                                            {t?.target || "-"}
+                                                                                        </td>
+                                                                                        <td className="border-r border-b border-emerald-500 px-6 py-4">
+                                                                                            {t?.satuan || "-"}
+                                                                                        </td>
+                                                                                    </React.Fragment>
+                                                                                ))}
+                                                                            </React.Fragment>
+                                                                        ))}
                                                                     </tr>
                                                                 ))
                                                             )}
