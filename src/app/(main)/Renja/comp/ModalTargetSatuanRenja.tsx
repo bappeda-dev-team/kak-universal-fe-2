@@ -236,7 +236,16 @@ export const ModalTargetSatuanRenja: React.FC<modal> = ({ isOpen, onClose, tahun
                                             render={({ field }) => (
                                                 <input
                                                     {...field}
-                                                    type="number"
+                                                    type="text"
+                                                    inputMode="decimal"
+                                                    value={field.value ?? ""}
+                                                    onChange={(e) => {
+                                                        const value = e.target.value;
+
+                                                        if (/^[0-9.,]*$/.test(value)) {
+                                                            field.onChange(value);
+                                                        }
+                                                    }}
                                                     className="border px-4 py-2 rounded-lg"
                                                     placeholder="Masukkan Target"
                                                 />
