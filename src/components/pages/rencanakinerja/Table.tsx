@@ -1,21 +1,9 @@
 "use client";
 
-import {
-  ButtonGreenBorder,
-  ButtonRedBorder,
-  ButtonSkyBorder,
-  ButtonBlackBorder,
-} from "@/components/global/Button";
+import { ButtonGreenBorder, ButtonRedBorder, ButtonSkyBorder, ButtonBlackBorder } from "@/components/global/Button";
 import React, { useState, useEffect } from "react";
 import { getUser, getToken } from "@/components/lib/Cookie";
-import {
-  TbCirclePlus,
-  TbFileDescription,
-  TbLayersSelected,
-  TbPencil,
-  TbPencilDown,
-  TbTrash,
-} from "react-icons/tb";
+import { TbCirclePlus, TbFileDescription, TbLayersSelected, TbPencil, TbPencilDown, TbTrash } from "react-icons/tb";
 import { LoadingSync } from "@/components/global/Loading";
 import { AlertNotification, AlertQuestion } from "@/components/global/Alert";
 import { ModalRencanaKinerja } from "./ModalRencanaKinerja";
@@ -178,8 +166,7 @@ export const TablePerencanaan = () => {
   } else if (Error) {
     return (
       <h1 className="text-red-500 py-3 px-5 text-center">
-        Gagal mendapatkan data Rencana Kinerja KAK, periksa koneksi internet
-        atau database server
+        Gagal mendapatkan data Rencana Kinerja KAK, periksa koneksi internet atau database server
       </h1>
     );
   }
@@ -224,27 +211,14 @@ export const TablePerencanaan = () => {
           <thead>
             <tr className="bg-gray-700 text-white">
               <th className="border-r border-b px-6 py-3 min-w-[50px]">No</th>
-              <th className="border-r border-b px-6 py-3 min-w-[300px]">
-                Pohon Kinerja
-              </th>
-              <th className="border-r border-b px-6 py-3 min-w-[300px]">
-                Rencana Kinerja
-              </th>
-              <th className="border-r border-b px-6 py-3 min-w-[100px]">
-                Tahun
-              </th>
-              <th className="border-r border-b px-6 py-3 min-w-[600px]">
-                Indikator Target Satuan Rencana Kinerja
-              </th>
-              <th className="border-r border-b px-6 py-3 min-w-[100px]">
-                Status
-              </th>
-              <th className="border-r border-b px-6 py-3 min-w-[300px]">
-                Catatan
-              </th>
-              <th className="border-l border-b px-6 py-3 min-w-[200px]">
-                Aksi
-              </th>
+              <th className="border-r border-b px-6 py-3 min-w-[300px]">Pohon Kinerja</th>
+              <th className="border-r border-b px-6 py-3 min-w-[300px]">Rencana Kinerja</th>
+              <th className="border-r border-b px-6 py-3 min-w-[200px]">OPD</th>
+              <th className="border-r border-b px-6 py-3 min-w-[100px]">Tahun</th>
+              <th className="border-r border-b px-6 py-3 min-w-[600px]">Indikator Target Satuan Rencana Kinerja</th>
+              <th className="border-r border-b px-6 py-3 min-w-[100px]">Status</th>
+              <th className="border-r border-b px-6 py-3 min-w-[300px]">Catatan</th>
+              <th className="border-l border-b px-6 py-3 min-w-[200px]">Aksi</th>
             </tr>
           </thead>
           <tbody>
@@ -262,9 +236,10 @@ export const TablePerencanaan = () => {
                     {data.nama_pohon ? data.nama_pohon : "-"}
                   </td>
                   <td className="border-r border-b px-6 py-4">
-                    {data.nama_rencana_kinerja
-                      ? data.nama_rencana_kinerja
-                      : "-"}
+                    {data.nama_rencana_kinerja ? data.nama_rencana_kinerja : "-"}
+                  </td>
+                  <td className="border-r border-b px-6 py-4">
+                    {data.operasional_daerah.nama_opd || "OPD Unknown"}
                   </td>
                   <td className="border-r border-b px-6 py-4 text-center">
                     {data.tahun ? data.tahun : "-"}
@@ -275,9 +250,7 @@ export const TablePerencanaan = () => {
                         {data.indikator.map(
                           (item: indikator, index: number) => (
                             <React.Fragment key={index}>
-                              <div
-                                className={`flex flex-col gap-2 bg-green-100 border border-green-600 rounded-lg p-5`}
-                              >
+                              <div className={`flex flex-col gap-2 bg-green-100 border border-green-600 rounded-lg p-5`}>
                                 <div className="flex items-center justify-between gap-1">
                                   <p className="text-start">
                                     {item.nama_indikator || "-"}
@@ -353,14 +326,14 @@ export const TablePerencanaan = () => {
                           {(User?.roles == "level_2" ||
                             User?.roles == "level_3" ||
                             User?.roles == "level_4") && (
-                            <ButtonGreenBorder
-                              className="w-full"
-                              halaman_url={`/rencanakinerja/${data.id_rencana_kinerja}`}
-                            >
-                              <TbPencilDown className="mr-1" />
-                              {User?.roles == "level_4" ? "Renaksi" : "Rincian"}
-                            </ButtonGreenBorder>
-                          )}
+                              <ButtonGreenBorder
+                                className="w-full"
+                                halaman_url={`/rencanakinerja/${data.id_rencana_kinerja}`}
+                              >
+                                <TbPencilDown className="mr-1" />
+                                {User?.roles == "level_4" ? "Renaksi" : "Rincian"}
+                              </ButtonGreenBorder>
+                            )}
                         </>
                       )}
                       <ButtonRedBorder
