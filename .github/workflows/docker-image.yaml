@@ -3,6 +3,7 @@ name: Docker Image CI
 on:
   push:
     branches: ["mahulu"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,9 +18,22 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment: ${{ github.ref_name }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        tenant:
+          - mahulu
+          - kab-ponorogo
+
+    environment: ${{ matrix.tenant }}
+
+    concurrency:
+      group: fe-build-${{ matrix.tenant }}
+      cancel-in-progress: true
 
     env:
+      TENANT: ${{ matrix.tenant }}
       NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
       NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
       NEXT_PUBLIC_CLIENT_NAME: ${{ vars.NEXT_PUBLIC_CLIENT_NAME }}
@@ -58,29 +72,24 @@ jobs:
             --build-arg NEXT_PUBLIC_API_URL_CASCADING_PEMDA \
             --build-arg NEXT_PUBLIC_API_KEPEGAWAIAN \
             --build-arg NEXT_PUBLIC_API_CETAK \
-            --tag $REGISTRY/$IMAGE_NAME:$VERSION \
-            --tag $REGISTRY/$IMAGE_NAME:$BRANCH
+            --tag $REGISTRY/$IMAGE_NAME:$TENANT-$VERSION \
+            --tag $REGISTRY/$IMAGE_NAME:$TENANT
 
       - name: Publish container image
         run: |
-          docker push $REGISTRY/$IMAGE_NAME:$VERSION
-          docker push $REGISTRY/$IMAGE_NAME:$BRANCH
+          docker push $REGISTRY/$IMAGE_NAME:$TENANT-$VERSION
+          docker push $REGISTRY/$IMAGE_NAME:$TENANT
 
-  notify:
-    needs: [build]
-    if: always()
-    runs-on: ubuntu-latest
-
-    steps:
       - name: Notify Discord
+        if: always()
         env:
-          STATUS: ${{ needs.build.result }}
+          STATUS: ${{ job.status }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           if [ "$STATUS" = "success" ]; then
-            MSG="✅ Image pushed: $REGISTRY/$IMAGE_NAME:$VERSION"
+            MSG="✅ Image pushed: $REGISTRY/$IMAGE_NAME:$TENANT-$VERSION"
           else
-            MSG="❌ Build status: $STATUS - $GITHUB_REPOSITORY @ $GITHUB_SHA"
+            MSG="❌ Build status: $TENANT - $STATUS - $GITHUB_SHA"
           fi
 
           jq -n --arg content "$MSG" '{content: $content}' |
