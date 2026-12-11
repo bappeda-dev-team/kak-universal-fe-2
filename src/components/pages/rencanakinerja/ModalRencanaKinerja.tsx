@@ -94,12 +94,7 @@ type target = {
 
 export const ModalRencanaKinerja: React.FC<ModalProps> = ({ isOpen, onClose, id, metode, tahun, nip, pegawai_id, kode_opd, onSuccess, roles }) => {
 
-    const {
-        control,
-        handleSubmit,
-        reset,
-        formState: { errors },
-    } = useForm<FormValue>();
+    const { control, handleSubmit, reset, formState: { errors } } = useForm<FormValue>();
     const [Rekin, setRekin] = useState<string>('');
     const [PreviewPohon, setPreviewPohon] = useState<boolean>(false);
     const [Pokin, setPokin] = useState<pohon | null>(null);
@@ -623,8 +618,8 @@ export const ModalRencanaKinerja: React.FC<ModalProps> = ({ isOpen, onClose, id,
                                 <div className="flex">
                                     <ButtonGreenBorder className="mb-2" type="button"
                                         onClick={() => {
-                                                fetchDetailPohon(Pokin?.value);
-                                                setPreviewPohon((prev) => !prev);
+                                            fetchDetailPohon(Pokin?.value);
+                                            setPreviewPohon((prev) => !prev);
                                         }}
                                     >
                                         {PreviewPohon ?
@@ -894,8 +889,17 @@ export const ModalRencanaKinerja: React.FC<ModalProps> = ({ isOpen, onClose, id,
                                                     <input
                                                         {...field}
                                                         type="text"
+                                                        inputMode="decimal"
+                                                        value={field.value ?? ""}
+                                                        onChange={(e) => {
+                                                            const value = e.target.value;
+
+                                                            if (/^[0-9.,]*$/.test(value)) {
+                                                                field.onChange(value);
+                                                            }
+                                                        }}
                                                         className="border px-4 py-2 rounded-lg"
-                                                        placeholder="Masukkan target"
+                                                        placeholder="Masukkan Target (Wajib Angka)"
                                                     />
                                                 </div>
                                             )}

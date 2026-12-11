@@ -26,11 +26,7 @@ interface modal {
 
 export const ModalRenaksi: React.FC<modal> = ({ isOpen, onClose, id, rekin_id, metode, onSuccess }) => {
 
-    const {
-        control,
-        handleSubmit,
-        formState: { errors },
-    } = useForm<FormValue>();
+    const { control, handleSubmit, reset, formState: { errors } } = useForm<FormValue>();
     const token = getToken();
     const [User, setUser] = useState<any>(null);
 
@@ -58,11 +54,17 @@ export const ModalRenaksi: React.FC<modal> = ({ isOpen, onClose, id, rekin_id, m
                 });
                 const result = await response.json();
                 const hasil = result.renaksi;
-                if (hasil.nama_rencana_aksi) {
-                    setNamaRenaksi(hasil.nama_rencana_aksi);
-                }
-                if (hasil.urutan) {
-                    setUrutan(hasil.urutan);
+                if (result.code === 200) {
+                    if (hasil.nama_rencana_aksi) {
+                        setNamaRenaksi(hasil.nama_rencana_aksi);
+                    }
+                    if (hasil.urutan) {
+                        setUrutan(hasil.urutan);
+                    }
+                    reset({
+                        nama_rencana_aksi: hasil.nama_rencana_aksi,
+                        urutan: hasil.urutan,
+                    })
                 }
             } catch (err) {
                 console.log(err)
@@ -131,14 +133,6 @@ export const ModalRenaksi: React.FC<modal> = ({ isOpen, onClose, id, rekin_id, m
         }
     };
 
-    const formatNumberWithDots = (value: number | string | null) => {
-        if (value === null || value === undefined || value === '') return '';
-        // Hapus karakter non-digit yang mungkin sudah ada (termasuk titik atau spasi)
-        const numberString = String(value).replace(/\D/g, '');
-        if (numberString === '') return '';
-        // Format dengan TITIK sebagai pemisah ribuan
-        return numberString.replace(/\B(?=(\d{3})+(?!\d))/g, '.'); // Ganti ' ' menjadi '.'
-    };
     const unformatNumber = (value: number | string) => {
         if (value === null || value === undefined || value === '') return null;
         // Hapus spasi, titik, dan karakter non-digit lainnya

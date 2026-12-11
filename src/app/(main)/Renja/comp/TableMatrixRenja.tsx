@@ -106,7 +106,7 @@ export const TableMatrixRenja: React.FC<table> = ({ jenis, tahun, menu, kode_opd
     return (
         <>
             {menu != "ranwal" &&
-                <div className="px-3 py-2">
+                <div className="px-3 py-2 hidden">
                     <div className={`flex items-center justify-between p-2 text-white rounded-lg ${Lock ? "bg-red-500" : "bg-emerald-500"}`}>
                         {Lock ?
                             <div className="flex items-center gap-1">
@@ -125,7 +125,10 @@ export const TableMatrixRenja: React.FC<table> = ({ jenis, tahun, menu, kode_opd
                                     <TbPrinter />
                                     Cetak
                                 </ButtonSky>
-                                <ButtonBlackBorder className="bg-white flex items-center gap-1">
+                                <ButtonBlackBorder
+                                    className="bg-white flex items-center gap-1"
+                                    onClick={() => AlertNotification("Dalam Pengembangan", "", "info")}
+                                >
                                     <TbLockOpen />
                                     Buka Kunci
                                 </ButtonBlackBorder>
@@ -136,7 +139,10 @@ export const TableMatrixRenja: React.FC<table> = ({ jenis, tahun, menu, kode_opd
                                     <TbRefresh />
                                     Sync
                                 </ButtonSkyBorder>
-                                <ButtonBlackBorder className="bg-white flex items-center gap-1">
+                                <ButtonBlackBorder
+                                    className="bg-white flex items-center gap-1"
+                                    onClick={() => AlertNotification("Dalam Pengembangan", "", "info")}
+                                >
                                     <TbLockFilled />
                                     Kunci Data
                                 </ButtonBlackBorder>

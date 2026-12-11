@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { TbBook, TbApps, TbChecklist, TbShoppingCartDollar, TbLogout, TbBook2, TbBulb, TbFileAlert, TbTooltip, TbBinaryTree, TbBuildingFortress, TbBuildingCommunity, TbDatabaseCog, TbHome,
+import {
+  TbBook, TbApps, TbChecklist, TbShoppingCartDollar, TbLogout, TbBook2, TbBulb, TbFileAlert, TbTooltip, TbBinaryTree, TbBuildingFortress, TbBuildingCommunity, TbDatabaseCog, TbHome,
   TbFileDelta, TbFile3D, TbCircleArrowLeftFilled, TbBadges, TbBuilding, TbChevronRight, TbCircleCheck, TbBuildingEstate, TbFileChart, TbFileDots, TbFileCode, TbFileCode2, TbUsers, TbUser, TbHexagonLetterR,
   TbBinaryTree2, TbTarget, TbMapPin, TbChartBar, TbCalendarShare, TbCalendar, TbHexagonLetterV, TbHexagonLetterM, TbClipboardText, TbZoomExclamation, TbListDetails, TbAlertTriangle, TbDatabasePlus, TbCalendarPlus,
   TbFocus2, TbBuildingCottage, TbCalendarStar, TbChartPie, TbListTree, TbFileImport, TbFileCheck, TbRubberStamp, TbAB2, TbDice4Filled, TbCircleFilled, TbLockSquareRounded, TbLockSquare,
   TbUserSearch, TbLockSquareRoundedFilled, TbUserQuestion, TbLayoutList, TbShieldSearch, TbWorldSearch, TbFlag, TbFlagPin, TbPencilPlus, TbClipboardCheck,
-  TbAppsFilled, TbCurrencyDollar, TbFiles, TbCardsFilled, TbChartDots3, TbAutomaticGearbox
+  TbAppsFilled, TbCurrencyDollar, TbFiles, TbCardsFilled, TbChartDots3, TbAutomaticGearbox, TbDiamonds, TbBubblePlus
 } from "react-icons/tb";
 import Image from "next/image";
 import { usePathname, useParams } from "next/navigation";
@@ -285,8 +286,8 @@ export const Sidebar = ({ isZoomed, isOpen, toggleSidebar }: SidebarProps) => {
       setLaporan(true);
     }
     if (
-      url === "/reviewpemda" || 
-      url === "/review-catatan-tujuan" || 
+      url === "/reviewpemda" ||
+      url === "/review-catatan-tujuan" ||
       url === "/reviewopd"
     ) {
       setReview(true);
@@ -689,173 +690,173 @@ export const Sidebar = ({ isZoomed, isOpen, toggleSidebar }: SidebarProps) => {
           {(User?.roles == "super_admin" ||
             User?.roles == "admin_opd" ||
             User?.roles == "reviewer") && (
-            <li
-              className={`flex justify-between items-center font-medium gap-x-2 cursor-pointer p-2 rounded-xl hover:bg-slate-500 transition-all duration-300 ease-in-out`}
-              onClick={() => setDataMasterOpd(DataMasterOpd ? false : true)}
-            >
-              <div className="flex items-center gap-2">
-                <TbDatabasePlus className="text-xl" />
-                <span
-                  className={`${!isOpen && "hidden"} origin-left duration-200`}
-                >
-                  Data Master OPD
-                </span>
-              </div>
-              <TbChevronRight
-                className={`transition-all duration-200 ease-in-out ${DataMasterOpd ? "rotate-90" : ""}`}
-              />
-            </li>
-          )}
+              <li
+                className={`flex justify-between items-center font-medium gap-x-2 cursor-pointer p-2 rounded-xl hover:bg-slate-500 transition-all duration-300 ease-in-out`}
+                onClick={() => setDataMasterOpd(DataMasterOpd ? false : true)}
+              >
+                <div className="flex items-center gap-2">
+                  <TbDatabasePlus className="text-xl" />
+                  <span
+                    className={`${!isOpen && "hidden"} origin-left duration-200`}
+                  >
+                    Data Master OPD
+                  </span>
+                </div>
+                <TbChevronRight
+                  className={`transition-all duration-200 ease-in-out ${DataMasterOpd ? "rotate-90" : ""}`}
+                />
+              </li>
+            )}
           {/* SUB MENU DATA MASTER OPD */}
           {(User?.roles == "super_admin" ||
             User?.roles == "admin_opd" ||
             User?.roles == "reviewer") && (
-            <div
-              className={`transition-all duration-300 ease-in-out ${DataMasterOpd ? "px-3 py-2 flex flex-col border-l-2 border-white rounded-b-xl ml-2  max-h-screen opacity-100" : "max-h-0 opacity-0 pointer-events-none"}`}
-            >
-              <Link href="/DataMasterOpd/jabatan-opd">
-                <li
-                  className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl transition-all duration-300 ease-in-out ${url === "/DataMasterOpd/jabatan-opd" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
-                >
-                  <TbBadges className="text-xl" />
-                  <span
-                    className={`${!isOpen && "hidden"} origin-left duration-200`}
-                  >
-                    Master Jabatan
-                  </span>
-                </li>
-              </Link>
-              <Link href="/DataMasterOpd/useropd">
-                <li
-                  className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl ${url === "/DataMasterOpd/useropd" || url === "/DataMasterOpd/useropd/tambah" || url === `/useropd/${id}` ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
-                >
-                  <TbUser className="text-xl" />
-                  <span
-                    className={`${!isOpen && "hidden"} origin-left duration-200`}
-                  >
-                    User OPD
-                  </span>
-                </li>
-              </Link>
-              <Link href="/DataMasterOpd/subkegiatanopd">
-                <li
-                  className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl ${url === "/DataMasterOpd/subkegiatanopd" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
-                >
-                  <TbFileCode2 className="text-xl" />
-                  <span
-                    className={`${!isOpen && "hidden"} origin-left duration-200`}
-                  >
-                    Sub Kegiatan OPD
-                  </span>
-                </li>
-              </Link>
-              <Link href="/DataMasterOpd/potensi-perangkat-daerah">
-                <li
-                  className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl transition-all duration-300 ease-in-out ${url === "/DataMasterOpd/potensi-perangkat-daerah" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
-                >
-                  <TbPencilPlus className="text-3xl" />
-                  <span
-                    className={`${!isOpen && "hidden"} origin-left duration-200 text-sm`}
-                  >
-                    Master Potensi Perangkat Daerah
-                  </span>
-                </li>
-              </Link>
-              <Link href="/DataMasterOpd/nspk">
-                <li
-                  className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl transition-all duration-300 ease-in-out ${url === "/DataMasterOpd/nspk" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
-                >
-                  <TbClipboardCheck className="text-xl" />
-                  <span
-                    className={`${!isOpen && "hidden"} origin-left duration-200`}
-                  >
-                    Master NSPK
-                  </span>
-                </li>
-              </Link>
-              <li
-                className={`flex justify-between font-medium items-center gap-x-2 cursor-pointer p-2 rounded-xl hover:bg-slate-500 transition-all duration-300 ease-in-out`}
-                onClick={() => setIsu(Isu ? false : true)}
-              >
-                <div className="flex items-center gap-2">
-                  <TbBuildingCommunity className="text-xl" />
-                  <span
-                    className={`${!isOpen && "hidden"} origin-left duration-200`}
-                  >
-                    Master Isu
-                  </span>
-                </div>
-                <TbChevronRight
-                  className={`transition-all duration-200 ease-in-out ${Isu ? "rotate-90" : ""}`}
-                />
-              </li>
-              {/* SUBS MENU RENSTRA */}
               <div
-                className={`transition-all duration-300 ease-in-out ${Isu ? "px-3 py-2 flex flex-col border-l-2 border-white rounded-b-xl ml-2  max-h-screen opacity-100" : "max-h-0 opacity-0 pointer-events-none"}`}
+                className={`transition-all duration-300 ease-in-out ${DataMasterOpd ? "px-3 py-2 flex flex-col border-l-2 border-white rounded-b-xl ml-2  max-h-screen opacity-100" : "max-h-0 opacity-0 pointer-events-none"}`}
               >
-                <Link href="/DataMasterOpd/isu-global">
+                <Link href="/DataMasterOpd/jabatan-opd">
                   <li
-                    className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl ${url === "/DataMasterOpd/isu-global" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
+                    className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl transition-all duration-300 ease-in-out ${url === "/DataMasterOpd/jabatan-opd" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
                   >
-                    <TbWorldSearch className="text-xl" />
+                    <TbBadges className="text-xl" />
                     <span
                       className={`${!isOpen && "hidden"} origin-left duration-200`}
                     >
-                      Global
+                      Master Jabatan
                     </span>
                   </li>
                 </Link>
-                <Link href="/DataMasterOpd/isu-nasional">
+                <Link href="/DataMasterOpd/useropd">
                   <li
-                    className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl ${url === "/DataMasterOpd/isu-nasional" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
+                    className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl ${url === "/DataMasterOpd/useropd" || url === "/DataMasterOpd/useropd/tambah" || url === `/useropd/${id}` ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
                   >
-                    <TbFlag className="text-xl" />
+                    <TbUser className="text-xl" />
                     <span
                       className={`${!isOpen && "hidden"} origin-left duration-200`}
                     >
-                      Nasional
+                      User OPD
                     </span>
                   </li>
                 </Link>
-                <Link href="/DataMasterOpd/isu-regional">
+                <Link href="/DataMasterOpd/subkegiatanopd">
                   <li
-                    className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl ${url === "/DataMasterOpd/isu-regional" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
+                    className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl ${url === "/DataMasterOpd/subkegiatanopd" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
                   >
-                    <TbFlagPin className="text-xl" />
+                    <TbFileCode2 className="text-xl" />
                     <span
                       className={`${!isOpen && "hidden"} origin-left duration-200`}
                     >
-                      Regional
+                      Sub Kegiatan OPD
+                    </span>
+                  </li>
+                </Link>
+                <Link href="/DataMasterOpd/potensi-perangkat-daerah">
+                  <li
+                    className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl transition-all duration-300 ease-in-out ${url === "/DataMasterOpd/potensi-perangkat-daerah" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
+                  >
+                    <TbDiamonds className="text-3xl" />
+                    <span
+                      className={`${!isOpen && "hidden"} origin-left duration-200 text-sm`}
+                    >
+                      Master Potensi Perangkat Daerah
+                    </span>
+                  </li>
+                </Link>
+                <Link href="/DataMasterOpd/nspk">
+                  <li
+                    className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl transition-all duration-300 ease-in-out ${url === "/DataMasterOpd/nspk" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
+                  >
+                    <TbClipboardCheck className="text-xl" />
+                    <span
+                      className={`${!isOpen && "hidden"} origin-left duration-200`}
+                    >
+                      Master NSPK
+                    </span>
+                  </li>
+                </Link>
+                <li
+                  className={`flex justify-between font-medium items-center gap-x-2 cursor-pointer p-2 rounded-xl hover:bg-slate-500 transition-all duration-300 ease-in-out`}
+                  onClick={() => setIsu(Isu ? false : true)}
+                >
+                  <div className="flex items-center gap-2">
+                    <TbBubblePlus className="text-xl" />
+                    <span
+                      className={`${!isOpen && "hidden"} origin-left duration-200`}
+                    >
+                      Master Isu
+                    </span>
+                  </div>
+                  <TbChevronRight
+                    className={`transition-all duration-200 ease-in-out ${Isu ? "rotate-90" : ""}`}
+                  />
+                </li>
+                {/* SUBS MENU RENSTRA */}
+                <div
+                  className={`transition-all duration-300 ease-in-out ${Isu ? "px-3 py-2 flex flex-col border-l-2 border-white rounded-b-xl ml-2  max-h-screen opacity-100" : "max-h-0 opacity-0 pointer-events-none"}`}
+                >
+                  <Link href="/DataMasterOpd/isu-global">
+                    <li
+                      className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl ${url === "/DataMasterOpd/isu-global" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
+                    >
+                      <TbWorldSearch className="text-xl" />
+                      <span
+                        className={`${!isOpen && "hidden"} origin-left duration-200`}
+                      >
+                        Global
+                      </span>
+                    </li>
+                  </Link>
+                  <Link href="/DataMasterOpd/isu-nasional">
+                    <li
+                      className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl ${url === "/DataMasterOpd/isu-nasional" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
+                    >
+                      <TbFlag className="text-xl" />
+                      <span
+                        className={`${!isOpen && "hidden"} origin-left duration-200`}
+                      >
+                        Nasional
+                      </span>
+                    </li>
+                  </Link>
+                  <Link href="/DataMasterOpd/isu-regional">
+                    <li
+                      className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl ${url === "/DataMasterOpd/isu-regional" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
+                    >
+                      <TbFlagPin className="text-xl" />
+                      <span
+                        className={`${!isOpen && "hidden"} origin-left duration-200`}
+                      >
+                        Regional
+                      </span>
+                    </li>
+                  </Link>
+                </div>
+                <Link href="/DataMasterOpd/ikk">
+                  <li
+                    className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl transition-all duration-300 ease-in-out ${url === "/DataMasterOpd/ikk" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
+                  >
+                    <TbLockSquare className="text-xl" />
+                    <span
+                      className={`${!isOpen && "hidden"} origin-left duration-200`}
+                    >
+                      Master IKK
+                    </span>
+                  </li>
+                </Link>
+                <Link href="/DataMasterOpd/master-rb">
+                  <li
+                    className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl transition-all duration-300 ease-in-out ${url === "/DataMasterOpd/master-rb" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
+                  >
+                    <TbDice4Filled className="text-xl" />
+                    <span
+                      className={`${!isOpen && "hidden"} origin-left duration-200`}
+                    >
+                      Master RB
                     </span>
                   </li>
                 </Link>
               </div>
-              <Link href="/DataMasterOpd/ikk">
-                <li
-                  className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl transition-all duration-300 ease-in-out ${url === "/DataMasterOpd/ikk" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
-                >
-                  <TbLockSquare className="text-xl" />
-                  <span
-                    className={`${!isOpen && "hidden"} origin-left duration-200`}
-                  >
-                    Master IKK
-                  </span>
-                </li>
-              </Link>
-              <Link href="/DataMasterOpd/master-rb">
-                <li
-                  className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl transition-all duration-300 ease-in-out ${url === "/DataMasterOpd/master-rb" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
-                >
-                  <TbDice4Filled className="text-xl" />
-                  <span
-                    className={`${!isOpen && "hidden"} origin-left duration-200`}
-                  >
-                    Master RB
-                  </span>
-                </li>
-              </Link>
-            </div>
-          )}
+            )}
 
           {/* LABEL PERENCANAAN PEMDA */}
           {(User?.roles == "super_admin" || User?.roles == "reviewer") && (
@@ -1239,23 +1240,23 @@ export const Sidebar = ({ isZoomed, isOpen, toggleSidebar }: SidebarProps) => {
           {(User?.roles == "super_admin" ||
             User?.roles == "admin_opd" ||
             User?.roles == "reviewer") && (
-            <li
-              className={`flex justify-between font-medium items-center gap-x-2 cursor-pointer p-2 rounded-xl hover:bg-slate-500 transition-all duration-300 ease-in-out`}
-              onClick={() => setPerencanaanOPD(PerencanaanOPD ? false : true)}
-            >
-              <div className="flex items-center gap-2">
-                <TbBuildingCommunity className="text-xl" />
-                <span
-                  className={`${!isOpen && "hidden"} origin-left duration-200`}
-                >
-                  Perencanaan OPD
-                </span>
-              </div>
-              <TbChevronRight
-                className={`transition-all duration-200 ease-in-out ${PerencanaanOPD ? "rotate-90" : ""}`}
-              />
-            </li>
-          )}
+              <li
+                className={`flex justify-between font-medium items-center gap-x-2 cursor-pointer p-2 rounded-xl hover:bg-slate-500 transition-all duration-300 ease-in-out`}
+                onClick={() => setPerencanaanOPD(PerencanaanOPD ? false : true)}
+              >
+                <div className="flex items-center gap-2">
+                  <TbBuildingCommunity className="text-xl" />
+                  <span
+                    className={`${!isOpen && "hidden"} origin-left duration-200`}
+                  >
+                    Perencanaan OPD
+                  </span>
+                </div>
+                <TbChevronRight
+                  className={`transition-all duration-200 ease-in-out ${PerencanaanOPD ? "rotate-90" : ""}`}
+                />
+              </li>
+            )}
           {/* SUB MENU PERENCANAAN OPD */}
           {User?.roles == "super_admin" || User?.roles == "admin_opd" ? (
             <div
@@ -1716,23 +1717,23 @@ export const Sidebar = ({ isZoomed, isOpen, toggleSidebar }: SidebarProps) => {
             User?.roles == "level_2" ||
             User?.roles == "level_3" ||
             User?.roles == "level_4") && (
-            <li
-              className={`flex font-medium justify-between items-center gap-x-2 cursor-pointer p-2 rounded-xl hover:bg-slate-500 transition-all duration-300 ease-in-out`}
-              onClick={() => setPerencanaan(Perencanaan ? false : true)}
-            >
-              <div className="flex items-center gap-2">
-                <TbBuildingFortress className="text-xl" />
-                <span
-                  className={`${!isOpen && "hidden"} origin-left duration-200`}
-                >
-                  Perencanaan ASN
-                </span>
-              </div>
-              <TbChevronRight
-                className={`transition-all duration-200 ease-in-out ${Perencanaan ? "rotate-90" : ""}`}
-              />
-            </li>
-          )}
+              <li
+                className={`flex font-medium justify-between items-center gap-x-2 cursor-pointer p-2 rounded-xl hover:bg-slate-500 transition-all duration-300 ease-in-out`}
+                onClick={() => setPerencanaan(Perencanaan ? false : true)}
+              >
+                <div className="flex items-center gap-2">
+                  <TbBuildingFortress className="text-xl" />
+                  <span
+                    className={`${!isOpen && "hidden"} origin-left duration-200`}
+                  >
+                    Perencanaan ASN
+                  </span>
+                </div>
+                <TbChevronRight
+                  className={`transition-all duration-200 ease-in-out ${Perencanaan ? "rotate-90" : ""}`}
+                />
+              </li>
+            )}
           {/* SUB MENU PERENCANAAN ASN */}
           <div
             className={`transition-all duration-300 ease-in-out ${Perencanaan ? "px-3 py-2 flex flex-col border-l-2 border-white rounded-b-xl ml-2  max-h-screen opacity-100" : "max-h-0 opacity-0 pointer-events-none"}`}

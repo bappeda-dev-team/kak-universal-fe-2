@@ -29,11 +29,7 @@ interface modal {
 
 export const ModalTahapan: React.FC<modal> = ({ isOpen, onClose, renaksi_id, id, total_bobot, nama_renaksi, bulan, metode, onSuccess }) => {
 
-    const {
-        control,
-        handleSubmit,
-        formState: { errors },
-    } = useForm<FormValue>();
+    const { control, handleSubmit, formState: { errors } } = useForm<FormValue>();
     const token = getToken();
 
     const [IdPelaksanaan, setIdPelaksanaan] = useState<string>('');
@@ -95,9 +91,9 @@ export const ModalTahapan: React.FC<modal> = ({ isOpen, onClose, renaksi_id, id,
         };
         // metode === 'baru' && console.log("baru :", formDataNew);
         // metode === 'lama' && console.log("lama :", formDataEdit);
-        if(Bobot > bobot_tersedia_baru && metode == 'baru'){
+        if (Bobot > bobot_tersedia_baru && metode == 'baru') {
             AlertNotification("bobot melebihi yang tersedia", "", "error", 1000);
-        } else if(Bobot > bobot_tersedia_lama && metode == 'lama'){
+        } else if (Bobot > bobot_tersedia_lama && metode == 'lama') {
         } else {
             try {
                 let url = "";
