@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useCallback, useContext } from "react"
+import { createContext, useCallback, useContext, useMemo } from "react"
 import { getOpdTahun, getUser } from "@/components/lib/Cookie";
 import { useState, useEffect } from "react";
 
@@ -85,28 +85,29 @@ export function BrandingProvider({ children }: Readonly<{ children: React.ReactN
         refreshBranding();
     }, [refreshBranding]);
 
-    return (
-        <BrandingContext.Provider
-            value={{
-                title: appName,
-                clientName: clientName,
-                refreshBranding,
-                logo: logo,
-                LoadingBranding: Loading,
-                branding: {
-                    title: appName,
-                    client: clientName,
-                    logo: logo,
-                    api_perencanaan: api_perencanaan,
-                    api_csf: api_csf,
-                    api_permasalahan: api_permasalahan,
-                    tahun: Tahun,
-                    opd: SelectedOpd,
-                    user: User
+    const branding = useMemo(() => ({
+        title: appName,
+        client: clientName,
+        logo: logo,
+        api_perencanaan: api_perencanaan,
+        api_csf: api_csf,
+        api_permasalahan: api_permasalahan,
+        tahun: Tahun,
+        opd: SelectedOpd,
+        user: User
+    }), [Tahun, SelectedOpd, User]);
 
-                }
-            }}
-        >
+    const value = useMemo(() => ({
+        title: appName,
+        clientName: clientName,
+        refreshBranding,
+        logo: logo,
+        LoadingBranding: Loading,
+        branding
+    }), [refreshBranding, Loading, branding]);
+
+    return (
+        <BrandingContext.Provider value={value}>
             {children}
         </BrandingContext.Provider>
     );

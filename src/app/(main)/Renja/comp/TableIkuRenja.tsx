@@ -165,11 +165,14 @@ const TableIkuRenja: React.FC<table> = ({ tahun, kode_opd, menu }) => {
                 <table className="w-full">
                     <thead>
                         <tr className={`${TableAktif ? "bg-emerald-500" : "bg-orange-500"} text-white`}>
-                            <th className="border-r border-b px-6 py-3 text-center">No</th>
-                            <th colSpan={2} className="border-r border-b px-6 py-3 min-w-[400px]">Indikator Utama</th>
-                            <th className="border-r border-b px-6 py-3 min-w-[200px]">Rumus Perhitungan</th>
-                            <th className="border-r border-b px-6 py-3 min-w-[200px]">Sumber Data</th>
-                            <th className="border-l border-b px-6 py-3 min-w-[100px]">{tahun || ""}</th>
+                            <th rowSpan={3} className="border-r border-b px-6 py-3 text-center">No</th>
+                            <th rowSpan={3} colSpan={2} className="border-r border-b px-6 py-3 min-w-[400px]">Indikator Utama</th>
+                            <th rowSpan={3} className="border-r border-b px-6 py-3 min-w-[200px]">Definisi Operasional</th>
+                            <th rowSpan={3} className="border-r border-b px-6 py-3 min-w-[200px]">Rumus Perhitungan</th>
+                            <th rowSpan={3} className="border-r border-b px-6 py-3 min-w-[200px]">Sumber Data</th>
+                            <th colSpan={2} className="border-l border-b px-6 py-3 min-w-[100px]">{tahun || ""}</th>
+                        </tr>
+                        <tr className={`${TableAktif ? "bg-emerald-500" : "bg-orange-500"} text-white`}>
                             <th className="border-l border-b px-6 py-3 min-w-[50px]">Target</th>
                             <th className="border-l border-b px-6 py-3 min-w-[50px]">Satuan</th>
                         </tr>
@@ -236,13 +239,16 @@ const TableIkuRenja: React.FC<table> = ({ tahun, kode_opd, menu }) => {
                                     <td className={`border-r border-b ${TableAktif ? "border-emerald-500" : "border-orange-500"} px-6 py-4`}>
                                         {item.sumber_data || "-"}
                                     </td>
-                                    {item.target.map((t: Target, index: number) => (
+                                    {(item.target?.length
+                                        ? item.target
+                                        : [{ target: "-", satuan: "-" }]
+                                    ).map((t, index) => (
                                         <React.Fragment key={index}>
                                             <td className={`border-r border-b ${TableAktif ? "border-emerald-500" : "border-orange-500"} px-6 py-4 text-center`}>
-                                                {t.target || "-"}
+                                                {t?.target || "-"}
                                             </td>
                                             <td className={`border-r border-b ${TableAktif ? "border-emerald-500" : "border-orange-500"} px-6 py-4 text-center`}>
-                                                {t.satuan || "-"}
+                                                {t?.satuan || "-"}
                                             </td>
                                         </React.Fragment>
                                     ))}
