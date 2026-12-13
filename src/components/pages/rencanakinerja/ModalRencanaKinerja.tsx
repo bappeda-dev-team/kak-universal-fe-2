@@ -455,6 +455,7 @@ export const ModalRencanaKinerja: React.FC<ModalProps> = ({ isOpen, onClose, id,
             pegawai_id: nip,
             indikator: (data.indikator || []).map((ind) => ({
                 nama_indikator: ind.nama_indikator,
+                tahun: String(tahun),
                 ...(roles == "level_1" && {
                     rumus_perhitungan: ind.rumus_perhitungan,
                     sumber_data: ind.sumber_data,
@@ -480,6 +481,7 @@ export const ModalRencanaKinerja: React.FC<ModalProps> = ({ isOpen, onClose, id,
             indikator: (data.indikator || []).map((ind) => ({
                 id_indikator: ind.id_indikator,
                 nama_indikator: ind.nama_indikator,
+                tahun: String(tahun),
                 ...(roles == "level_1" && {
                     rumus_perhitungan: ind.rumus_perhitungan,
                     sumber_data: ind.sumber_data,
