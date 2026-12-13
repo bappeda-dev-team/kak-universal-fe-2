@@ -232,8 +232,8 @@ export const ModalTujuanOpd: React.FC<modal> = ({ isOpen, onClose, id, kode_opd,
             tujuan: TujuanOpd,
             indikator: data.indikator.map((ind) => ({
                 indikator: ind.indikator,
-                tipe_realisasi: ind.tipe_realisasi?.value,
-                jenis_realisasi: ind.jenis_realisasi?.value,
+                // tipe_realisasi: ind.tipe_realisasi?.value,
+                // jenis_realisasi: ind.jenis_realisasi?.value,
                 definisi_operasional: ind.definisi_operasional,
                 rumus_perhitungan: ind.rumus_perhitungan,
                 sumber_data: ind.sumber_data,
@@ -255,8 +255,8 @@ export const ModalTujuanOpd: React.FC<modal> = ({ isOpen, onClose, id, kode_opd,
             tahun_akhir: String(tahun_akhir),
             indikator: data.indikator.map((ind) => ({
                 indikator: ind.indikator,
-                tipe_realisasi: ind.tipe_realisasi,
-                jenis_realisasi: ind.jenis_realisasi,
+                // tipe_realisasi: ind.tipe_realisasi,
+                // jenis_realisasi: ind.jenis_realisasi,
                 definisi_operasional: ind.definisi_operasional,
                 rumus_perhitungan: ind.rumus_perhitungan,
                 sumber_data: ind.sumber_data,
@@ -466,7 +466,7 @@ export const ModalTujuanOpd: React.FC<modal> = ({ isOpen, onClose, id, kode_opd,
                                         )}
                                     />
                                 </div>
-                                <div className="flex flex-col border border-gray-200 my-2 py-2 px-2 rounded-lg">
+                                {/* <div className="flex flex-col border border-gray-200 my-2 py-2 px-2 rounded-lg">
                                     <Controller
                                         name={`indikator.${index}.tipe_realisasi`}
                                         control={control}
@@ -496,8 +496,8 @@ export const ModalTujuanOpd: React.FC<modal> = ({ isOpen, onClose, id, kode_opd,
                                             </div>
                                         )}
                                     />
-                                </div>
-                                <div className="flex flex-col border border-gray-200 my-2 py-2 px-2 rounded-lg">
+                                </div> */}
+                                {/* <div className="flex flex-col border border-gray-200 my-2 py-2 px-2 rounded-lg">
                                     <Controller
                                         name={`indikator.${index}.jenis_realisasi`}
                                         control={control}
@@ -527,7 +527,7 @@ export const ModalTujuanOpd: React.FC<modal> = ({ isOpen, onClose, id, kode_opd,
                                             </div>
                                         )}
                                     />
-                                </div>
+                                </div> */}
                                 <div className="flex flex-col border border-gray-200 my-2 py-2 px-2 rounded-lg">
                                     <Controller
                                         name={`indikator.${index}.definisi_operasional`}

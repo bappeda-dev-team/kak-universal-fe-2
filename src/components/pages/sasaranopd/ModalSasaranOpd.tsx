@@ -278,8 +278,8 @@ export const ModalSasaranOpd: React.FC<modal> = ({ isOpen, onClose, id, id_pohon
             jenis_periode: jenis_periode,
             indikator: data.indikator.map((ind) => ({
                 indikator: ind.indikator,
-                tipe_realisasi: ind.tipe_realisasi?.value,
-                jenis_realisasi: ind.jenis_realisasi?.value,
+                // tipe_realisasi: ind.tipe_realisasi?.value,
+                // jenis_realisasi: ind.jenis_realisasi?.value,
                 definisi_operasional: ind.definisi_operasional,
                 rumus_perhitungan: ind.rumus_perhitungan,
                 sumber_data: ind.sumber_data,
@@ -301,8 +301,8 @@ export const ModalSasaranOpd: React.FC<modal> = ({ isOpen, onClose, id, id_pohon
             indikator: data.indikator.map((ind) => ({
                 id: ind.id,
                 indikator: ind.indikator,
-                tipe_realisasi: ind.tipe_realisasi,
-                jenis_realisasi: ind.jenis_realisasi,
+                // tipe_realisasi: ind.tipe_realisasi,
+                // jenis_realisasi: ind.jenis_realisasi,
                 definisi_operasional: ind.definisi_operasional,
                 rumus_perhitungan: ind.rumus_perhitungan,
                 sumber_data: ind.sumber_data,
@@ -482,7 +482,7 @@ export const ModalSasaranOpd: React.FC<modal> = ({ isOpen, onClose, id, id_pohon
                                             )}
                                         />
                                     </div>
-                                    <div className="flex flex-col border border-gray-200 my-2 py-2 px-2 rounded-lg">
+                                    {/* <div className="flex flex-col border border-gray-200 my-2 py-2 px-2 rounded-lg">
                                         <Controller
                                             name={`indikator.${index_indikator}.jenis_realisasi`}
                                             control={control}
@@ -543,7 +543,7 @@ export const ModalSasaranOpd: React.FC<modal> = ({ isOpen, onClose, id, id_pohon
                                                 </div>
                                             )}
                                         />
-                                    </div>
+                                    </div> */}
                                     <div className="flex flex-col border border-gray-200 my-2 py-2 px-2 rounded-lg">
                                         <Controller
                                             name={`indikator.${index_indikator}.definisi_operasional`}
