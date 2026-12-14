@@ -52,7 +52,7 @@ ARG NEXT_PUBLIC_API_CETAK
 ENV NEXT_PUBLIC_API_CETAK=${NEXT_PUBLIC_API_CETAK}
 
 ARG NEXT_PUBLIC_API_URL_PERMASALAHAN
-ENV NEXT_PUBLIC_APP_NAME=${NEXT_PUBLIC_API_URL_PERMASALAHAN}
+ENV NEXT_PUBLIC_API_URL_PERMASALAHAN=${NEXT_PUBLIC_API_URL_PERMASALAHAN}
 
 # Next.js collects completely anonymous telemetry data about general usage. Learn more here: https://nextjs.org/telemetry
 # Uncomment the following line to disable telemetry at build time
