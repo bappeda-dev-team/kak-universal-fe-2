@@ -117,11 +117,15 @@ const TableRekin: React.FC<Table> = ({ rekin, level }) => (
 
         {/* BODY */}
         {rekin.map((item, index) => {
-            const indikators = item.indikators ?? []
+            const indikators = item.indikators?.length
+                ? item.indikators
+                : [{ indikator: "-", targets: [] }]
+
 
             return indikators.map((ind, indIdx) => {
-                const targets = ind.targets ?? []
-
+                const targets = ind.targets?.length
+                    ? ind.targets
+                    : [{ target: "-", satuan: "-" }]
                 return targets.map((tar, tarIdx) => (
                     <View
                         key={`${item.id}-${indIdx}-${tarIdx}`}
