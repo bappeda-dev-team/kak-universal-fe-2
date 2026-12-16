@@ -1,4 +1,4 @@
-FROM node:20-alpine AS base
+FROM node:22-alpine AS base
 
 # Step 1. Rebuild the source code only when needed
 FROM base AS builder
@@ -73,52 +73,20 @@ FROM base AS runner
 
 WORKDIR /app
 
-# Don't run production as root
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV HOSTNAME=0.0.0.0
+ENV PORT=3000
+
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
-USER nextjs
 
-COPY --from=builder /app/public ./public
+COPY --from=builder --chown=1001:1001 /app/public ./public
+COPY --from=builder --chown=1001:1001 /app/.next/standalone ./
+COPY --from=builder --chown=1001:1001 /app/.next/static ./.next/static
 
-# Automatically leverage output traces to reduce image size
-# https://nextjs.org/docs/advanced-features/output-file-tracing
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+USER 1001:1001
 
-# Environment variables must be redefined at run time
-ARG NEXT_PUBLIC_API_URL
-ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
-
-ARG NEXT_PUBLIC_APP_NAME
-ENV NEXT_PUBLIC_APP_NAME=${NEXT_PUBLIC_APP_NAME}
-
-ARG NEXT_PUBLIC_CLIENT_NAME
-ENV NEXT_PUBLIC_CLIENT_NAME=${NEXT_PUBLIC_CLIENT_NAME}
-
-ARG NEXT_PUBLIC_LOGO_URL
-ENV NEXT_PUBLIC_LOGO_URL=${NEXT_PUBLIC_LOGO_URL}
-
-ARG NEXT_PUBLIC_LINK_MANUAL_USER
-ENV NEXT_PUBLIC_LINK_MANUAL_USER=${NEXT_PUBLIC_LINK_MANUAL_USER}
-
-ARG NEXT_PUBLIC_API_URL_CSF
-ENV NEXT_PUBLIC_API_URL_CSF=${NEXT_PUBLIC_API_URL_CSF}
-
-ARG NEXT_PUBLIC_API_URL_TAGGING
-ENV NEXT_PUBLIC_API_URL_TAGGING=${NEXT_PUBLIC_API_URL_TAGGING}
-
-ARG NEXT_PUBLIC_API_URL_CASCADING_PEMDA
-ENV NEXT_PUBLIC_API_URL_CASCADING_PEMDA=${NEXT_PUBLIC_API_URL_CASCADING_PEMDA}
-
-ARG NEXT_PUBLIC_API_KEPEGAWAIAN
-ENV NEXT_PUBLIC_API_KEPEGAWAIAN=${NEXT_PUBLIC_API_KEPEGAWAIAN}
-
-ARG NEXT_PUBLIC_API_CETAK
-ENV NEXT_PUBLIC_API_CETAK=${NEXT_PUBLIC_API_CETAK}
-
-# Uncomment the following line to disable telemetry at run time
-ENV NEXT_TELEMETRY_DISABLED=1
-
-# Note: Don't expose ports here, Compose will handle that for us
+EXPOSE 3000
 
 CMD ["node", "server.js"]
