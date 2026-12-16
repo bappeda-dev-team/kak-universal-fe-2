@@ -26,6 +26,7 @@ interface FormValue {
     unit_penanggung_jawab: string;
     unit_penyedia_data: string;
     sumber_data: string;
+    aspek: OptionTypeString;
     jangka_waktu_awal: OptionTypeString;
     jangka_waktu_akhir: OptionTypeString;
     periode_pelaporan: OptionTypeString;
@@ -44,6 +45,7 @@ const FormManualIk = () => {
     const [User, setUser] = useState<any>(null);
     const [Tahun, setTahun] = useState<any>(null);
 
+    const [Aspek, setAspek] = useState<OptionTypeString | null>(null);
     const [Perspektif, setPerspektif] = useState<OptionTypeString | null>(null);
     const [Rekin, setRekin] = useState<string>("");
     const [NamaIndikator, setNamaIndikator] = useState<string>("");
@@ -174,6 +176,14 @@ const FormManualIk = () => {
                         setJangkaWaktuAwal(jangkaAwal);
                         reset({ jangka_waktu_awal: jangkaAwal })
                     }
+                    if (detail.aspek) {
+                        const Aspek = {
+                            value: detail.aspek,
+                            label: detail.aspek
+                        }
+                        setAspek(Aspek);
+                        reset({ jangka_waktu_awal: Aspek })
+                    }
                     if (detail.jangka_waktu_akhir) {
                         const jangkaAkhir = {
                             value: detail.jangka_waktu_akhir,
@@ -253,6 +263,7 @@ const FormManualIk = () => {
             //key : value
             perspektif: Perspektif?.value,
             tujuan_rekin: TujuanRekin,
+            aspek: Aspek?.value,
             definisi: Definisi,
             key_activities: KeyActivity,
             formula: Formula,
@@ -315,6 +326,13 @@ const FormManualIk = () => {
         { label: "Semester", value: "Semester" },
         { label: "Tahunan", value: "Tahunan" }
     ];
+    const optionAspek: OptionTypeString[] = [
+        { label: "Kuantitas", value: "Kuantitas" },
+        { label: "Kualitas", value: "Kualitas" },
+        { label: "Waktu", value: "Waktu" },
+        { label: "Biaya", value: "Biaya" }
+    ];
+
 
     const handleCheckKinerja = () => {
         setCheckKinerja((prev) => !prev);
@@ -447,6 +465,40 @@ const FormManualIk = () => {
                             <div className="border border-black px-4 py-2 rounded-lg w-full">{NamaIndikator ? NamaIndikator : "Otomatis Setelah mengisi Manual IK"}</div>
                             <label htmlFor="target" className="text-gray-500 text-xs ml-1 mt-2">Target / Satuan</label>
                             <div className="border border-black px-4 py-2 rounded-lg w-full">{Target || "-"} / {Satuan || "-"}</div>
+                        </div>
+                    </div>
+                    {/* ASPEK */}
+                    <div className="flex w-full">
+                        <label htmlFor="aspek" className="px-5 py-5 border-b border-l border-black w-[200px] bg-white">Aspek</label>
+                        <div className="px-5 py-5 border-b border-x border-black w-full bg-white">
+                            <Controller
+                                name='aspek'
+                                control={control}
+                                render={({ field }) => (
+                                    <>
+                                        <Select
+                                            {...field}
+                                            placeholder="Pilih Aspek"
+                                            value={Aspek}
+                                            options={optionAspek}
+                                            onChange={(option) => {
+                                                field.onChange(option);
+                                                setAspek(option)
+                                            }}
+                                            styles={{
+                                                control: (baseStyles, state) => ({
+                                                    ...baseStyles,
+                                                    borderRadius: '8px',
+                                                    borderColor: 'black', // Warna default border menjadi merah
+                                                    '&:hover': {
+                                                        borderColor: '#3673CA', // Warna border tetap merah saat hover
+                                                    },
+                                                }),
+                                            }}
+                                        />
+                                    </>
+                                )}
+                            />
                         </div>
                     </div>
                     {/* DESKRIPSI INDIKATOR KINERJA INDIVIDU */}
