@@ -4,6 +4,14 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { LoadingButtonClip2 } from "./Loading";
 
+interface button {
+    onClick?: () => void;
+    children: React.ReactNode;
+    type?: 'reset' | 'submit' | 'button';
+    className?: string;
+    halaman_url?: string;
+    disabled?: boolean;
+}
 export const ButtonSky: React.FC<button> = ({ children, type, className, halaman_url, onClick, disabled }) => {
 
     const router = useRouter();
