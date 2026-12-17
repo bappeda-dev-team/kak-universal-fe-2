@@ -2,8 +2,12 @@
 
 import React, { useState } from "react";
 import { LaporanKak, Rekin } from "../type";
-import { TbFileSearch } from "react-icons/tb";
+import { TbFileSearch, TbPrinter } from "react-icons/tb";
 import { ModalLaporanKAK } from "./ModalLaporanKAK";
+import { ButtonBlackBorder } from "@/components/global/Button";
+import { useBrandingContext } from "@/context/BrandingContext";
+import { getToken } from "@/components/lib/Cookie";
+import { AlertNotification } from "@/components/global/Alert";
 
 interface Table {
     nama_opd: string;
@@ -15,6 +19,12 @@ const Table: React.FC<Table> = ({ data, nama_opd }) => {
     const [ModalOpen, setModalOpen] = useState<boolean>(false);
     const [IdRekin, setIdRekin] = useState<string>("");
     const [Nip, setNip] = useState<string>("");
+    const [Loading, setLoading] = useState<boolean>(false);
+
+    const { branding } = useBrandingContext();
+
+    const tahun = branding?.tahun?.value;
+    const token = getToken();
 
     const handleModal = (id: string, nip: string) => {
         if (ModalOpen) {
@@ -27,6 +37,48 @@ const Table: React.FC<Table> = ({ data, nama_opd }) => {
             setModalOpen(true);
         }
     }
+
+    const cetakKak = async () => {
+            try {
+                setLoading(true);
+                const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/laporan-kak/download-pdf`, {
+                    headers: {
+                        Authorization: `${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+    
+                if (!response.ok) {
+                    throw new Error("Gagal mencetak");
+                }
+    
+                const blob = await response.blob();
+    
+                const disposition = response.headers.get("Content-Disposition");
+    
+                let filename = `Cetak_kak.pdf`;
+    
+                if (disposition) {
+                    const match = disposition.match(/filename="?([^"]+)"?/);
+                    if (match) {
+                        filename = match[1];
+                    }
+                }
+    
+                const url = window.URL.createObjectURL(blob);
+    
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = filename;
+                link.click();
+    
+                window.URL.revokeObjectURL(url);
+            } catch (err) {
+                AlertNotification("Gagal", `terdapat kesalahan pada backend / server ketika mencetak`, "error", 2000);
+            } finally {
+                setLoading(false);
+            }
+        }
 
     const Dummy = [
         {
@@ -157,6 +209,15 @@ const Table: React.FC<Table> = ({ data, nama_opd }) => {
                                                     onClick={() => handleModal(item.id_rencana_kinerja, item.pegawai_id)}
                                                 >
                                                     <TbFileSearch />
+                                                </button>
+
+                                                <button
+                                                    className="p-1 border border-red-500 rounded-full text-red-500 hover:text-white hover:bg-red-400 hover:border-red-400"
+                                                    title="Download PDF"
+                                                    onClick={cetakKak}
+                                                    disabled={Loading}
+                                                    >
+                                                    <TbPrinter />
                                                 </button>
                                             </td>
                                             <td className="border-r border-b border-emerald-500 px-6 py-4">{item.operasional_daerah.nama_opd || "unknown"}</td>
