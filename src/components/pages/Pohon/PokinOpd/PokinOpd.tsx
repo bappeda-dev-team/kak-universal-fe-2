@@ -4,7 +4,7 @@
 import '@/components/pages/Pohon/treeflex.css'
 import React, { useState, useEffect, useRef } from 'react';
 import { TbPencil, TbCheck, TbCirclePlus, TbHandStop, TbPointer, TbSettings, TbHourglass, TbCopy, TbEye, TbPrinter, TbTrash, TbX } from 'react-icons/tb';
-import { ButtonSkyBorder, ButtonGreen, ButtonRedBorder, ButtonBlackBorder, ButtonBlack, ButtonSky, ButtonCetak } from '@/components/global/Button';
+import { ButtonSkyBorder, ButtonGreen, ButtonRedBorder, ButtonBlackBorder, ButtonBlack, ButtonSky } from '@/components/global/Button';
 import { LoadingBeat, LoadingButtonClip2 } from '@/components/global/Loading';
 import { OpdTahunNull, TahunNull } from '@/components/global/OpdTahunNull';
 import { PohonOpd } from '@/components/lib/Pohon/Opd/PohonOpd';
@@ -17,6 +17,7 @@ import { ModalClone } from '../ModalClone';
 import Link from 'next/link';
 import { useBrandingContext } from '@/context/BrandingContext';
 import { AlertNotification, AlertQuestion } from '@/components/global/Alert';
+import { ButtonCetak } from '@/components/global/ButtonCetak';
 
 interface PokinPemda {
     value: number;
