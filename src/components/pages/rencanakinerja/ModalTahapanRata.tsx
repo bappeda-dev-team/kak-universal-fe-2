@@ -113,7 +113,7 @@ export const ModalTahapanRata: React.FC<ModalTahapanRataProps> = ({
 
                 AlertNotification(
                     "Gagal",
-                    result?.message || "Gagal menyimpan bobot tahapan",
+                    result?.data || "Gagal menyimpan bobot tahapan",
                     "error",
                     2000
                 );
