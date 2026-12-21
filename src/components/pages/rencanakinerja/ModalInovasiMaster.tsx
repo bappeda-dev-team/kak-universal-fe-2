@@ -114,8 +114,11 @@ export const ModalInovasi: React.FC<modal> = ({
 
     try {
       setLoading(true);
+      // param mode
+      const params = new URLSearchParams();
+      params.append("mode", "pegawai");
 
-      const response = await fetch(`${API_URL}/role/findall`, {
+      const response = await fetch(`${API_URL}/role/findall?${params}`, {
         headers: {
           Authorization: `${token}`,
           "Content-Type": "application/json",

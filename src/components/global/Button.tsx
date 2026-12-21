@@ -12,10 +12,14 @@ interface button {
     halaman_url?: string;
     disabled?: boolean;
 }
-export const ButtonSky: React.FC<button> = ({ children, type, className, halaman_url, onClick, disabled }) => {
-
+export const ButtonSky: React.FC<button> = ({
+    children, type, className, halaman_url, onClick, disabled
+}) => {
     const router = useRouter();
     const [Loading, setLoading] = useState<boolean>(false);
+
+    const isDisabled = disabled || Loading;
+
     const pindahHalaman = async () => {
         if (halaman_url) {
             setLoading(true);
@@ -25,21 +29,25 @@ export const ButtonSky: React.FC<button> = ({ children, type, className, halaman
 
     return (
         <button
-            className={`px-3 flex justify-center items-center py-1 bg-gradient-to-r from-[#08C2FF] to-[#006BFF] hover:from-[#0584AD] hover:to-[#014CB2] text-white rounded-lg ${className}`}
-            disabled={disabled || Loading}
+            className={`px-3 flex justify-center items-center py-1 text-white rounded-lg
+                ${isDisabled
+                    ? "bg-gray-400 cursor-not-allowed"
+                    : "bg-gradient-to-r from-[#08C2FF] to-[#006BFF] hover:from-[#0584AD] hover:to-[#014CB2] cursor-pointer"
+                }
+                ${className ?? ""}
+            `}
+            disabled={isDisabled}
             type={type}
             onClick={onClick || pindahHalaman}
         >
-            {Loading ?
-                (
-                    <>
-                        <LoadingButtonClip2 />
-                        {children}
-                    </>
-                )
-                :
-                (children)
-            }
+            {Loading ? (
+                <>
+                    <LoadingButtonClip2 />
+                    {children}
+                </>
+            ) : (
+                children
+            )}
         </button>
     )
 }
