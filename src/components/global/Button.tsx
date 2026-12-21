@@ -51,10 +51,15 @@ export const ButtonSky: React.FC<button> = ({
         </button>
     )
 }
-export const ButtonSkyBorder: React.FC<button> = ({ children, type, className, halaman_url, onClick, disabled }) => {
 
+export const ButtonSkyBorder: React.FC<button> = ({
+    children, type, className, halaman_url, onClick, disabled
+}) => {
     const router = useRouter();
     const [Loading, setLoading] = useState<boolean>(false);
+
+    const isDisabled = disabled || Loading;
+
     const pindahHalaman = async () => {
         if (halaman_url) {
             setLoading(true);
@@ -64,24 +69,29 @@ export const ButtonSkyBorder: React.FC<button> = ({ children, type, className, h
 
     return (
         <button
-            className={`px-3 flex justify-center items-center py-1 bg-gradient-to-r border-2 border-[#3072D6] hover:bg-[#3072D6] text-[#3072D6] hover:text-white rounded-lg ${className}`}
-            disabled={disabled || Loading}
+            className={`px-3 flex justify-center items-center py-1 border-2 rounded-lg
+                ${isDisabled
+                    ? "bg-gray-100 border-gray-300 text-gray-400 cursor-not-allowed"
+                    : "bg-gradient-to-r border-[#3072D6] hover:bg-[#3072D6] text-[#3072D6] hover:text-white cursor-pointer"
+                }
+                ${className ?? ""}
+            `}
+            disabled={isDisabled}
             type={type}
             onClick={onClick || pindahHalaman}
         >
-            {Loading ?
-                (
-                    <>
-                        <LoadingButtonClip2 />
-                        {children}
-                    </>
-                )
-                :
-                (children)
-            }
+            {Loading ? (
+                <>
+                    <LoadingButtonClip2 />
+                    {children}
+                </>
+            ) : (
+                children
+            )}
         </button>
     )
 }
+
 export const ButtonGreen: React.FC<button> = ({ children, type, className, halaman_url, onClick, disabled }) => {
 
     const router = useRouter();
