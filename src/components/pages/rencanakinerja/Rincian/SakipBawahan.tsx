@@ -46,7 +46,7 @@ const SakipBawahan: React.FC<SakipBawahanProps> = ({
 
     const [Sakip, setSakip] = useState<RencanaKinerja[]>([]);
     const [Loading, setLoading] = useState<boolean>(true);
-    const [Error, setError] = useState<string>("");
+    const [ErrorMessage, setErrorMessage] = useState<string>("");
     const [SelectedManualIk, setSelectedManualIk] = useState<{
         id_indikator: string;
         nama_pegawai: string;
@@ -58,7 +58,7 @@ const SakipBawahan: React.FC<SakipBawahanProps> = ({
 
         const fetchSakipBawahan = async () => {
             setLoading(true);
-            setError("");
+            setErrorMessage("");
             setSakip([]);
 
             try {
@@ -85,7 +85,7 @@ const SakipBawahan: React.FC<SakipBawahanProps> = ({
             } catch (err) {
                 if (!controller.signal.aborted) {
                     console.error(err);
-                    setError("Gagal mendapatkan data sasaran kinerja bawahan");
+                    setErrorMessage("Gagal mendapatkan data sasaran kinerja bawahan");
                 }
             } finally {
                 if (!controller.signal.aborted) {
@@ -134,9 +134,9 @@ const SakipBawahan: React.FC<SakipBawahanProps> = ({
 
             {Loading ? (
                 <LoadingSync />
-            ) : Error ? (
+            ) : ErrorMessage ? (
                 <div className="p-3 text-red-500 text-sm">
-                    {Error}
+                    {ErrorMessage}
                 </div>
             ) : (
                 <>
@@ -208,7 +208,7 @@ const SakipBawahan: React.FC<SakipBawahanProps> = ({
                                                     rowSpan={rowSpan}
                                                     className="border p-3 align-top"
                                                 >
-                                                  {data.nama_pohon || "-"} <span className="ms-1">({data.id_pohon || ""})</span>
+                                                    {data.nama_pohon || "-"} <span className="ms-1">({data.id_pohon || ""})</span>
                                                 </td>
 
                                                 <td

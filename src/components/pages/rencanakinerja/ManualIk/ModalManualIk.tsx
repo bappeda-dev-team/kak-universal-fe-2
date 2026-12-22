@@ -77,7 +77,7 @@ export const ModalManualIk: React.FC<ModalManualIkProps> = ({
 
     const [Manual, setManual] = useState<ManualIk | null>(null);
     const [Loading, setLoading] = useState<boolean>(true);
-    const [Error, setError] = useState<string>("");
+    const [ErrorMessage, setErrorMessage] = useState<string>("");
 
     useEffect(() => {
         if (!isOpen || !id_indikator) return;
@@ -88,7 +88,7 @@ export const ModalManualIk: React.FC<ModalManualIkProps> = ({
         const fetchManualIk = async () => {
             setLoading(true);
             setManual(null);
-            setError("");
+            setErrorMessage("");
 
             try {
                 const response = await fetch(
@@ -113,7 +113,7 @@ export const ModalManualIk: React.FC<ModalManualIkProps> = ({
             } catch (err) {
                 if (!controller.signal.aborted) {
                     console.error(err);
-                    setError("Gagal mendapatkan data Manual IK");
+                    setErrorMessage("Gagal mendapatkan data Manual IK");
                 }
             } finally {
                 if (!controller.signal.aborted) {
@@ -183,9 +183,9 @@ export const ModalManualIk: React.FC<ModalManualIkProps> = ({
 
                     {Loading ? (
                         <LoadingSync />
-                    ) : Error ? (
+                    ) : ErrorMessage ? (
                         <div className="text-red-500 text-center py-5">
-                            {Error}
+                            {ErrorMessage}
                         </div>
                     ) : !Manual ? (
                         <div className="text-gray-500 text-center py-5">
