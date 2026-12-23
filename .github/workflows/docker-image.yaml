@@ -25,6 +25,8 @@ jobs:
         tenant:
           - mahulu
           - kab-ponorogo
+          - kab-sukoharjo
+          - kota-probolinggo
 
     environment: ${{ matrix.tenant }}
 
