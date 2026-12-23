@@ -7,6 +7,7 @@ import { LoadingSync, LoadingButtonClip } from "@/components/global/Loading";
 import { useRouter } from "next/navigation";
 import React from "react";
 import { TbFileDescription, TbPencil } from "react-icons/tb";
+import SakipBawahan from "./SakipBawahan";
 
 interface id {
     id: string;
@@ -98,6 +99,10 @@ const Sakip: React.FC<id> = ({ id }) => {
             fetchSakip();
         }
     }, [id, user, token]);
+
+    const isLevel2 = Array.isArray(user?.roles)
+        ? user.roles.includes("level_2")
+        : user?.roles === "level_2";
 
     if (Loading) {
         return (
@@ -200,6 +205,14 @@ const Sakip: React.FC<id> = ({ id }) => {
                         </tbody>
                     </table>
                 </div>
+                {/* Sasaran Kinerja Bawahan */}
+                {isLevel2 && Sakip && (
+                    <SakipBawahan
+                        pokinid={Sakip.id_pohon}
+                        kode_opd={Sakip.operasional_daerah.kode_opd}
+                        tahun={Sakip.tahun}
+                    />
+                )}
             </div>
         </>
     )

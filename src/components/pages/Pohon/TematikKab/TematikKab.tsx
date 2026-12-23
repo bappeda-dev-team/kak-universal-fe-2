@@ -6,10 +6,10 @@ import Select from 'react-select'
 import PohonTematik from './PohonTematik';
 import { TahunNull } from '@/components/global/OpdTahunNull';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ButtonBlackBorder, ButtonCetak, ButtonSky } from '@/components/global/Button';
-import { TbEye, TbPrinter } from 'react-icons/tb';
+import { ButtonBlackBorder } from '@/components/global/Button';
+import { TbEye } from 'react-icons/tb';
 import html2canvas from 'html2canvas';
-import { AlertNotification, AlertQuestion2 } from '@/components/global/Alert';
+import { ButtonCetak } from '@/components/global/ButtonCetak';
 
 interface OptionType {
     value: number;

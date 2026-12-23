@@ -146,7 +146,11 @@ export const ModalRekinLevel1: React.FC<ModalProps> = ({ isOpen, onClose, tahun,
             tahun: String(tahun),
             kode_opd: kode_opd,
             pegawai_id: nip,
-            indikator: Sasaran?.indikator,
+            indikator: Sasaran?.indikator.map((item: IndikatorSasaran) => ({
+                ...item,
+                tahun: String(tahun),
+                nama_indikator: item.indikator || "",
+            })),
         };
         if (Sasaran === null) {
             AlertNotification('Sasaran', 'sasaran opd wajib terisi', 'warning', 2000);

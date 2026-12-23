@@ -167,3 +167,13 @@ export interface PengampuSubkegiatanProps {
     tahunAwal: string;
     tahunAkhir: string;
 }
+
+export type LoginResponse = {
+    success: boolean;
+    token?: string;
+    isLocked: boolean;
+    remainingTime: number;
+    remainingMinute: number;
+    remainingSecond: number;
+    message?: string;
+};
