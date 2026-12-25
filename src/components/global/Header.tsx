@@ -5,6 +5,7 @@ import Select from "react-select"
 import { getOpdTahun, getUser } from "../lib/Cookie"
 import { AlertNotification } from "./Alert"
 import { getToken } from "../lib/Cookie"
+import Link from "next/link"
 
 interface OptionType {
     value: number;
@@ -117,6 +118,23 @@ const Header = () => {
         { label: "Tahun 2030", value: 2030 },
     ];
 
+    const roleLabels: Record<string, string> = {
+        super_admin: "Super Admin",
+        admin_opd: "Admin Opd",
+        eselon_1: "ASN Level 1",
+        eselon_2: "ASN Level 2",
+        eselon_3: "ASN Level 3",
+        eselon_4: "ASN Level 4",
+        level_1: "ASN Level 1",
+        level_2: "ASN Level 2",
+        level_3: "ASN Level 3",
+        level_4: "ASN Level 4",
+        reviewer: "Reviewer",
+    };
+
+    const role = user?.roles;
+    const roleLabel = role ? roleLabels[role] : "Loading";
+
     return (
         <div className="flex flex-wrap gap-2 justify-between items-center rounded-2xl mx-2 mt-2 bg-gradient-to-r from-[#182C4E] to-[#17212D] py-4 pr-2 pl-3">
             <div className="flex flex-col text-white max-w-[400px]">
@@ -140,7 +158,7 @@ const Header = () => {
                             })
                         }}
                         onChange={(option) => setSelectedOpd(option)}
-                        options={OpdOption} 
+                        options={OpdOption}
                         placeholder="Pilih OPD ..."
                         value={SelectedOpd || Opd}
                         isLoading={IsLoading}
@@ -182,47 +200,12 @@ const Header = () => {
                 >
                     Aktifkan
                 </button>
-                {user?.roles == "super_admin" &&
-                    <button className="border border-white text-white px-3 py-2 mx-1 min-w-20 max-h-[37.5px] rounded-lg hover:bg-white hover:text-gray-800">Super Admin</button>
-                }
-                {user?.roles == "admin_opd" &&
-                    <button className="border border-white text-white px-3 py-2 mx-1 min-w-20 max-h-[37.5px] rounded-lg hover:bg-white hover:text-gray-800">Admin Opd</button>
-                }
-                {user?.roles == "eselon_1" &&
-                    <button className="border border-white text-white px-3 py-2 mx-1 min-w-20 max-h-[37.5px] rounded-lg hover:bg-white hover:text-gray-800">ASN Level 1</button>
-                }
-                {user?.roles == "eselon_2" &&
-                    <button className="border border-white text-white px-3 py-2 mx-1 min-w-20 max-h-[37.5px] rounded-lg hover:bg-white hover:text-gray-800">ASN Level 2</button>
-                }
-                {user?.roles == "eselon_3" &&
-                    <button className="border border-white text-white px-3 py-2 mx-1 min-w-20 max-h-[37.5px] rounded-lg hover:bg-white hover:text-gray-800">ASN Level 3</button>
-                }
-                {user?.roles == "eselon_4" &&
-                    <button className="border border-white text-white px-3 py-2 mx-1 min-w-20 max-h-[37.5px] rounded-lg hover:bg-white hover:text-gray-800">ASN Level 4</button>
-                }
-                {user?.roles == "level_1" &&
-                    <button className="border border-white text-white px-3 py-2 mx-1 min-w-20 max-h-[37.5px] rounded-lg hover:bg-white hover:text-gray-800">ASN Level 1</button>
-                }
-                {user?.roles == "level_2" &&
-                    <button className="border border-white text-white px-3 py-2 mx-1 min-w-20 max-h-[37.5px] rounded-lg hover:bg-white hover:text-gray-800">ASN Level 2</button>
-                }
-                {user?.roles == "level_3" &&
-                    <button className="border border-white text-white px-3 py-2 mx-1 min-w-20 max-h-[37.5px] rounded-lg hover:bg-white hover:text-gray-800">ASN Level 3</button>
-                }
-                {user?.roles == "level_4" &&
-                    <button className="border border-white text-white px-3 py-2 mx-1 min-w-20 max-h-[37.5px] rounded-lg hover:bg-white hover:text-gray-800">ASN Level 4</button>
-                }
-                {user?.roles == "reviewer" &&
-                    <button className="border border-white text-white px-3 py-2 mx-1 min-w-20 max-h-[37.5px] rounded-lg hover:bg-white hover:text-gray-800">Reviewer</button>
-                }
-                {user?.roles == undefined &&
-                    <button className="border border-white text-white px-3 py-2 mx-1 min-w-20 max-h-[37.5px] rounded-lg hover:bg-white hover:text-gray-800">Loading</button>
-                }
-
-                {/* SOLUSI MULTIPLE ROLES */}
-                {/* {user?.roles?.some((role: string) => ["level_3", "level_4"].includes(role)) && (
-                    <button className="border border-white text-white px-3 py-2 mx-1 min-w-20 max-h-[37.5px] rounded-lg hover:bg-white hover:text-gray-800">USER WITH LEVEL</button>
-                )} */}
+                <Link
+                    className="border border-white text-white px-3 py-2 mx-1 min-w-20 max-h-[37.5px] rounded-lg hover:bg-white hover:text-gray-800"
+                    href="/info-user"
+                >
+                    {roleLabel || "Unknown Role"}
+                </Link>
             </div>
         </div>
     )
