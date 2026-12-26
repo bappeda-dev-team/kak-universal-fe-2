@@ -211,38 +211,40 @@ const Inovasi: React.FC<id> = ({ id, tahun }) => {
                         ? `${data.nama_nip_inovator} (${data.level})`
                         : data.inovator}{" "}
                     </td>
-                    <td className="border px-6 py-3 flex flex-col gap-2">
-                      <ButtonSkyBorder
-                        className="w-full"
-                        onClick={() => handleModalEditInovasi(data.id)}
-                      >
-                        Edit
-                      </ButtonSkyBorder>
-                      <ModalInovasiEdit
-                        onClose={() => handleModalEditInovasi("")}
-                        isOpen={IsOpenEditInovasi}
-                        id_rekin={id}
-                        tahun={tahun}
-                        id={IdEdit}
-                      />
-                      <ButtonRedBorder
-                        className="w-full"
-                        onClick={() => {
-                          AlertQuestion(
-                            "Hapus?",
-                            "Hapus Inovasi yang dipilih?",
-                            "question",
-                            "Hapus",
-                            "Batal",
-                          ).then((result) => {
-                            if (result.isConfirmed) {
-                              hapusInovasi(data.id);
-                            }
-                          });
-                        }}
-                      >
-                        Hapus
-                      </ButtonRedBorder>
+                    <td className="border px-6 py-3">
+                      <div className="flex flex-col gap-2">
+                        <ButtonSkyBorder
+                            className="w-full"
+                            onClick={() => handleModalEditInovasi(data.id)}
+                        >
+                            Edit
+                        </ButtonSkyBorder>
+                        <ModalInovasiEdit
+                            onClose={() => handleModalEditInovasi("")}
+                            isOpen={IsOpenEditInovasi}
+                            id_rekin={id}
+                            tahun={tahun}
+                            id={IdEdit}
+                        />
+                        <ButtonRedBorder
+                            className="w-full"
+                            onClick={() => {
+                            AlertQuestion(
+                                "Hapus?",
+                                "Hapus Inovasi yang dipilih?",
+                                "question",
+                                "Hapus",
+                                "Batal",
+                            ).then((result) => {
+                                if (result.isConfirmed) {
+                                hapusInovasi(data.id);
+                                }
+                            });
+                            }}
+                        >
+                            Hapus
+                        </ButtonRedBorder>
+                      </div>
                     </td>
                   </tr>
                 ))

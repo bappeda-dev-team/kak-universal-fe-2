@@ -45,7 +45,20 @@ interface Indikator {
     target_id: number;
     target: string;
     satuan: string;
+    target_ranwal: Target[];
+    target_rankhir: Target[];
+    target_penetapan: Target[];
 }
+
+interface Target {
+    id: string;
+    indikator_id: string;
+    target: string;
+    satuan: string;
+    tahun: string;
+    jenis: string;
+}
+
 interface table {
     jenis: "laporan" | "opd";
     kode_opd: string;
@@ -78,10 +91,9 @@ export const TableMatrixRenja: React.FC<table> = ({ jenis, tahun, menu, kode_opd
                 const result = await response.json();
                 const data = result.data;
                 // console.log(data);
-                if (result.code === 400) {
+                if (result.code !== 200) {
                     setDataNull(true);
                     setMatrix([]);
-                    console.log(data);
                 } else if (result.code === 200) {
                     setDataNull(false);
                     setMatrix(data);
@@ -166,7 +178,7 @@ export const TableMatrixRenja: React.FC<table> = ({ jenis, tahun, menu, kode_opd
                         {item.urusan.length === 0 ?
                             <h1 className="p-5">Sub Kegiatan di tahun {tahun || 0} belum di gunakan di rencana kinerja</h1>
                             :
-                            <table className="w-full border">
+                            <table className="w-full border border-collapse ">
                                 {item.urusan.map((u: Renja, u_index: number) => (
                                     <React.Fragment key={u_index}>
                                         <TheadMatrix
@@ -361,8 +373,8 @@ export const TheadMatrix = ({
     const cellClass = "border-l border-b px-6 py-3 text-center";
 
     // Jumlah kolom tetap untuk semua jenis
-    const firstColSpan = 3;
-    const secondColSpan = hasAksi ? 5 : 4;
+    const firstColSpan = 2;
+    const secondColSpan = 2;
 
     const totalColSpan =
         firstColSpan + (hasComparison ? secondColSpan : 0);
@@ -424,12 +436,8 @@ export const TheadMatrix = ({
                 {/* TAHAPAN PERTAMA */}
                 {hasIndikator ? (
                     <>
-                        <th className={`${cellClass} min-w-[50px]`}>
-                            Target
-                        </th>
-
-                        <th className={`${cellClass} min-w-[50px]`}>
-                            Satuan
+                        <th className="border-l border-b border-slate-400 px-6 py-3 min-w-[200px] text-center">
+                            Target / Satuan
                         </th>
 
                         <th className={`${cellClass} min-w-[200px]`}>
@@ -449,23 +457,9 @@ export const TheadMatrix = ({
                 {hasComparison && (
                     hasIndikator ? (
                         <>
-                            <th className={`${cellClass} min-w-[300px]`}>
-                                Indikator
+                            <th className="border-l border-b border-slate-400 px-6 py-3 min-w-[200px] text-center">
+                                Target / Satuan
                             </th>
-
-                            <th className={`${cellClass} min-w-[50px]`}>
-                                Target
-                            </th>
-
-                            <th className={`${cellClass} min-w-[50px]`}>
-                                Satuan
-                            </th>
-
-                            {hasAksi && (
-                                <th className={`${cellClass} min-w-[50px]`}>
-                                    Aksi
-                                </th>
-                            )}
 
                             <th className={`${cellClass} min-w-[200px]`}>
                                 Pagu
@@ -533,7 +527,7 @@ export const TrMatrix: React.FC<Tr> = ({
 
     const hasIndikator = !["Urusan", "Bidang Urusan"].includes(jenis);
     const hasComparison = menu !== "ranwal";
-    const hasAksi = type === "opd" && hasComparison;
+    const hasAksi = type === "opd" && hasComparison && hasIndikator;
     const isLocked = menu === "penetapan" && lock;
 
     const pagu_kiri =
@@ -562,15 +556,25 @@ export const TrMatrix: React.FC<Tr> = ({
                 const isFirstRow = index === 0;
 
                 // Target berdasarkan tahapan
-                const targetKiri =
+                const targetKiri = (
                     menu === "penetapan"
-                        ? item?.target_rankhir ?? []
-                        : item?.target_ranwal ?? [];
+                        ? item?.target_rankhir
+                        : item?.target_ranwal
+                )?.length
+                    ? (menu === "penetapan"
+                        ? item?.target_rankhir
+                        : item?.target_ranwal)
+                    : [{ target: "", satuan: "" }];
 
-                const targetKanan =
+                const targetKanan = (
                     menu === "penetapan"
-                        ? item?.target_penetapan ?? []
-                        : item?.target_rankhir ?? [];
+                        ? item?.target_penetapan
+                        : item?.target_rankhir
+                )?.length
+                    ? (menu === "penetapan"
+                        ? item?.target_penetapan
+                        : item?.target_rankhir)
+                    : [{ target: "", satuan: "" }];
 
                 return (
                     <tr key={index}>
@@ -586,7 +590,7 @@ export const TrMatrix: React.FC<Tr> = ({
 
                                 <td
                                     rowSpan={maxRows}
-                                    className={cellClass}
+                                    className={`${cellClass} min-w-[300px]`}
                                 >
                                     {nama}
                                 </td>
@@ -601,36 +605,17 @@ export const TrMatrix: React.FC<Tr> = ({
                         </td>
 
                         {/* TARGET KIRI */}
-                        <td className={cellClass}>
-                            {hasIndikator && (
-                                targetKiri.length > 0
-                                    ? targetKiri.map((t, i) => (
-                                        <div key={i}>
-                                            {t.target ?? "-"}
-                                        </div>
-                                    ))
-                                    : "-"
-                            )}
-                        </td>
-
-                        {/* SATUAN KIRI */}
-                        <td className={cellClass}>
-                            {hasIndikator && (
-                                targetKiri.length > 0
-                                    ? targetKiri.map((t, i) => (
-                                        <div key={i}>
-                                            {t.satuan ?? "-"}
-                                        </div>
-                                    ))
-                                    : "-"
-                            )}
-                        </td>
+                        {targetKiri?.map((t, i) => (
+                            <td className="border-x border-b border-slate-400 text-center" key={i}>
+                                {`${t.target} ${t.satuan}`}
+                            </td>
+                        ))}
 
                         {/* PAGU KIRI */}
                         {isFirstRow && (
                             <td
                                 rowSpan={maxRows}
-                                className={paguClass}
+                                className={`${paguClass} border-b`}
                             >
                                 <span className="font-semibold text-sm">
                                     Rp.{formatRupiah(pagu_kiri)}
@@ -638,60 +623,38 @@ export const TrMatrix: React.FC<Tr> = ({
                             </td>
                         )}
 
-                        {/* TAHAPAN KANAN */}
+                        {/* TARGET KANAN */}
                         {hasComparison && (
                             <>
-                                {/* TARGET KANAN */}
-                                <td className={cellClass}>
-                                    {hasIndikator && (
-                                        targetKanan.length > 0
-                                            ? targetKanan.map((t, i) => (
-                                                <div key={i}>
-                                                    {t.target ?? "-"}
-                                                </div>
-                                            ))
-                                            : "-"
-                                    )}
-                                </td>
-
-                                {/* SATUAN KANAN */}
-                                <td className={cellClass}>
-                                    {hasIndikator && (
-                                        targetKanan.length > 0
-                                            ? targetKanan.map((t, i) => (
-                                                <div key={i}>
-                                                    {t.satuan ?? "-"}
-                                                </div>
-                                            ))
-                                            : "-"
-                                    )}
-                                </td>
-
-                                {/* AKSI TARGET */}
-                                {hasAksi && (
-                                    <td className={paguClass}>
-                                        {hasIndikator && item && (
-                                            isLocked ? (
-                                                <div className="text-red-500 flex justify-center">
-                                                    <TbLockCancel size={30} />
-                                                </div>
-                                            ) : (
-                                                <div className="flex justify-center">
-                                                    <button
-                                                        type="button"
-                                                        className="p-1 border border-green-600 text-green-600 hover:bg-green-600 hover:text-white rounded-full"
-                                                        title="Edit target satuan"
-                                                        onClick={() =>
-                                                            handleModalTarget(item)
-                                                        }
-                                                    >
-                                                        <TbPencil />
-                                                    </button>
-                                                </div>
-                                            )
-                                        )}
+                                {/* TARGET / SATUAN KANAN */}
+                                {targetKanan?.map((t, i) => (
+                                    <td className="border-r border-b border-slate-400 text-center" key={i}>
+                                        <div className="flex flex-col items-center gap-1">
+                                            {`${t.target} ${t.satuan}`}
+                                            {type === "opd" &&
+                                                hasAksi &&
+                                                (
+                                                    isLocked ? (
+                                                        <div className="text-red-500">
+                                                            <TbLockCancel size={20} />
+                                                        </div>
+                                                    ) : (
+                                                        <button
+                                                            type="button"
+                                                            className="text-sky-400 border border-sky-300 hover:text-sky-600 p-1 rounded-full hover:bg-sky-100 transition-colors"
+                                                            title="Edit Pagu Anggaran"
+                                                            onClick={() =>
+                                                                handleModalTarget(item)
+                                                            }
+                                                        >
+                                                            <TbPencil size={14} />
+                                                        </button>
+                                                    )
+                                                )}
+                                        </div>
                                     </td>
-                                )}
+                                ))
+                                }
 
                                 {/* PAGU KANAN */}
                                 {isFirstRow && (
@@ -705,7 +668,9 @@ export const TrMatrix: React.FC<Tr> = ({
                                             </span>
 
                                             {jenis === "Sub Kegiatan" &&
-                                                type === "opd" && (
+                                                type === "opd" &&
+                                                menu === "penetapan" &&
+                                                (
                                                     isLocked ? (
                                                         <div className="text-red-500">
                                                             <TbLockCancel size={20} />
