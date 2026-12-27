@@ -1,7 +1,5 @@
 'use client'
 
-import { useEffect, useState } from "react";
-import { getUser } from "@/components/lib/Cookie";
 import { useBrandingContext } from "@/context/BrandingContext";
 import { IsLoadingBranding } from "@/components/global/Loading";
 import ForbiddenPage from "@/app/forbidden";
@@ -14,34 +12,18 @@ export default function DataMasterLayout({
     children
 }: DataMasterLayout) {
 
-    const { LoadingBranding } = useBrandingContext();
-    const [User, setUser] = useState<any>(null);
-    const [LoadingUser, setLoadingUser] = useState<boolean>(false);
+    const { LoadingBranding, branding } = useBrandingContext();
 
-    useEffect(() => {
-        const fetchUser = async () => {
-            try {
-                setLoadingUser(true);
-                const user = await getUser();
-                if (user) {
-                    setUser(user.user);
-                }
-            } catch (err) {
-                console.error(err);
-            } finally {
-                setLoadingUser(false);
-            }
-        };
-        fetchUser();
-    }, []);
+    const allowedRoles = ["super_admin"];
 
-    if (LoadingBranding || LoadingUser) {
+    const userRole: string[] = branding?.user?.roles || [];
+    console.log(userRole)
+    const isAuthorized = userRole.some(role => allowedRoles.includes(role));
+
+    if (LoadingBranding) {
         return <IsLoadingBranding />;
-    } else {
-        if (User?.roles == "super_admin") {
-            return <>{children}</>
-        } else {
-            return <ForbiddenPage />
-        }
+    } else if (!isAuthorized) {
+        return <ForbiddenPage />
     }
+    return <>{children}</>
 }
