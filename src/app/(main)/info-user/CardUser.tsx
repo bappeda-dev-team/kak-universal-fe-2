@@ -4,10 +4,7 @@
 import React from "react";
 import { TbUserCircle, TbId, TbMail, TbBuilding, TbShieldCheck, TbPencil } from "react-icons/tb";
 import { ButtonBlackBorder } from "@/components/global/Button";
-
-interface UserInfoProps {
-    id: string;
-}
+import { UserInfoProps } from "./type/type";
 
 export const CardUser: React.FC<UserInfoProps> = ({ id }) => {
 

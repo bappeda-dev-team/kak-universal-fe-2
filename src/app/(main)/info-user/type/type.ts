@@ -9,3 +9,7 @@ export interface UserInfoType {
     password_udpated_at: any;
     password_change_required: boolean;
 }
+
+export interface UserInfoProps {
+    id: string;
+}
