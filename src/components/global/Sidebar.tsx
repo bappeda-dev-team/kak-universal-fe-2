@@ -7,7 +7,7 @@ import {
   TbBinaryTree2, TbTarget, TbMapPin, TbChartBar, TbCalendarShare, TbCalendar, TbHexagonLetterV, TbHexagonLetterM, TbClipboardText, TbZoomExclamation, TbListDetails, TbAlertTriangle, TbDatabasePlus, TbCalendarPlus,
   TbFocus2, TbBuildingCottage, TbCalendarStar, TbChartPie, TbListTree, TbFileImport, TbFileCheck, TbRubberStamp, TbAB2, TbDice4Filled, TbCircleFilled, TbLockSquareRounded, TbLockSquare,
   TbUserSearch, TbLockSquareRoundedFilled, TbUserQuestion, TbLayoutList, TbShieldSearch, TbWorldSearch, TbFlag, TbFlagPin, TbPencilPlus, TbClipboardCheck,
-  TbAppsFilled, TbCurrencyDollar, TbFiles, TbCardsFilled, TbChartDots3, TbAutomaticGearbox, TbDiamonds, TbBubblePlus
+  TbAppsFilled, TbCurrencyDollar, TbFiles, TbCardsFilled, TbChartDots3, TbAutomaticGearbox, TbDiamonds, TbBubblePlus, TbUserScreen
 } from "react-icons/tb";
 import Image from "next/image";
 import { usePathname, useParams } from "next/navigation";
@@ -490,6 +490,18 @@ export const Sidebar = ({ isZoomed, isOpen, toggleSidebar }: SidebarProps) => {
                     className={`${!isOpen && "hidden"} origin-left duration-200`}
                   >
                     Master User
+                  </span>
+                </li>
+              </Link>
+              <Link href="/DataMaster/rekap-user">
+                <li
+                  className={`flex items-center gap-x-2 cursor-pointer p-2 rounded-xl transition-all duration-300 ease-in-out ${url.startsWith("/DataMaster/rekap-user") ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
+                >
+                  <TbUserScreen className="text-xl" />
+                  <span
+                    className={`${!isOpen && "hidden"} origin-left duration-200`}
+                  >
+                    Rekap User
                   </span>
                 </li>
               </Link>
