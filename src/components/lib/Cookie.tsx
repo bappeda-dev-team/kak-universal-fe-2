@@ -1,6 +1,6 @@
 import * as jwtDecoded from "jwt-decode";
 import { AlertNotification } from "../global/Alert";
-import { LoginResponse } from "@/types";
+import { LoginResponse, UserSession } from "@/types";
 
 // Fungsi untuk menyimpan nilai ke cookies
 export const setCookie = (name: string, value: any) => {
@@ -137,6 +137,7 @@ type OpdTahunResult = {
     tahun: SelectedValue | null
     opd: SelectedValue | null
     roles: string[] | null
+    user: UserSession | null
 }
 
 export const getOpdTahunNew = (): OpdTahunResult => {
@@ -162,10 +163,10 @@ export const getOpdTahunNew = (): OpdTahunResult => {
                 : null
         }
 
-        return { tahun, opd, roles }
+        return { tahun, opd, roles, user }
     } catch (err) {
         console.error("getOpdTahun error:", err)
-        return { tahun: null, opd: null, roles: null }
+        return { tahun: null, opd: null, roles: null, user: null }
     }
 }
 

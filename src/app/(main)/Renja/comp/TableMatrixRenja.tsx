@@ -632,7 +632,7 @@ export const TrMatrix: React.FC<Tr> = ({
                                         <div className="flex flex-col items-center gap-1">
                                             {`${t.target} ${t.satuan}`}
                                             {type === "opd" &&
-                                                hasAksi &&
+                                                hasAksi && item &&
                                                 (
                                                     isLocked ? (
                                                         <div className="text-red-500">

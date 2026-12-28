@@ -177,3 +177,17 @@ export type LoginResponse = {
     remainingSecond: number;
     message?: string;
 };
+
+export type UserSession = {
+    email: string
+    exp: number
+    iat: number
+    iss: string
+    kode_opd: string
+    nama_opd: string
+    nama_pegawai: string
+    nip: string
+    pegawai_id: string
+    roles: string[]
+    user_id: number
+}
