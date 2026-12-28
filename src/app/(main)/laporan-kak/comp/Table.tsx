@@ -38,47 +38,56 @@ const Table: React.FC<Table> = ({ data, nama_opd }) => {
         }
     }
 
+   
     const cetakKak = async () => {
-            try {
-                setLoading(true);
-                const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/laporan-kak/download-pdf`, {
+        const previewWindow = window.open("", "_blank");
+
+        if (!previewWindow) {
+            AlertNotification(
+                "Gagal",
+                "Izinkan pop-up pada browser untuk membuka preview PDF",
+                "error",
+                2000
+            );
+            return;
+        }
+
+        try {
+            setLoading(true);
+
+            const response = await fetch(
+                `${process.env.NEXT_PUBLIC_API_URL}/laporan-kak/download-pdf`,
+                {
                     headers: {
                         Authorization: `${token}`,
-                        'Content-Type': 'application/json'
-                    }
-                });
-    
-                if (!response.ok) {
-                    throw new Error("Gagal mencetak");
-                }
-    
-                const blob = await response.blob();
-    
-                const disposition = response.headers.get("Content-Disposition");
-    
-                let filename = `Cetak_kak.pdf`;
-    
-                if (disposition) {
-                    const match = disposition.match(/filename="?([^"]+)"?/);
-                    if (match) {
-                        filename = match[1];
+                        "Content-Type": "application/json"
                     }
                 }
-    
-                const url = window.URL.createObjectURL(blob);
-    
-                const link = document.createElement("a");
-                link.href = url;
-                link.download = filename;
-                link.click();
-    
-                window.URL.revokeObjectURL(url);
-            } catch (err) {
-                AlertNotification("Gagal", `terdapat kesalahan pada backend / server ketika mencetak`, "error", 2000);
-            } finally {
-                setLoading(false);
+            );
+
+            if (!response.ok) {
+                throw new Error("Gagal mencetak");
             }
+
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+
+            previewWindow.location.href = url;
+
+        } catch (err) {
+            previewWindow.close();
+
+            AlertNotification(
+                "Gagal",
+                "Terdapat kesalahan pada backend / server ketika mencetak",
+                "error",
+                2000
+            );
+        } finally {
+            setLoading(false);
         }
+    };
+
 
     const Dummy = [
         {
