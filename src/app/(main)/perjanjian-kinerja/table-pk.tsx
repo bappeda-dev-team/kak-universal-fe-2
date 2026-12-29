@@ -24,6 +24,7 @@ type TablePkProps = {
     onSelectPk: (args: HandleSelectPkProps) => void
     onPreviewPk: (nipBawahan: string) => void
     roleUser: string[]
+    pegawaiIdLogin: string
     getCandidates: (pk: any, levelPk: number) => RekinOption[]
     onKunciPk: (pk: PkAsn) => void
     onBukaKunciPk: (pk: PkAsn) => void
@@ -36,10 +37,13 @@ export const TablePk = ({
     onSelectPk,
     onPreviewPk,
     roleUser,
+    pegawaiIdLogin,
     getCandidates,
     onKunciPk,
     onBukaKunciPk,
 }: TablePkProps) => {
+    const isSebagaiUser = roleUser.some(role => ["level_1", "level_2", "level_3", "level_4"].includes(role))
+
     let rowNo = 1;
     return (
         <table className="w-full border border-white">
@@ -73,11 +77,18 @@ export const TablePk = ({
                 {data.pk_item.length > 0 ? (
                     data.pk_item.map((level) =>
                         level.pegawais
-                            .filter((pegawai) =>
-                                pegawai.nama_pegawai
-                                    .toLowerCase()
-                                    .includes(search.toLowerCase())
-                            )
+                            .filter((pegawai) => {
+                                const sesuaiLogin =
+                                    !isSebagaiUser ||
+                                    pegawai.nip === pegawaiIdLogin
+
+                                const sesuaiSearch =
+                                    pegawai.nama_pegawai
+                                        .toLowerCase()
+                                        .includes(search.toLowerCase())
+
+                                return sesuaiLogin && sesuaiSearch
+                            })
                             .map((pegawai: PkPegawai) => {
                                 const pks = pegawai.pks.length > 0 ? pegawai.pks : [null]
                                 const totalPk = pks.length

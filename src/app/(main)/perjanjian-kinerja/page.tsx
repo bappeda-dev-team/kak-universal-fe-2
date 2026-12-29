@@ -24,6 +24,7 @@ const PerjanjianKinerja = () => {
     const [kodeOpd, setKodeOpd] = useState<string | null>(null)
     const [tahun, setTahun] = useState<number | null>(null)
     const [roleUser, setRoleUser] = useState<string[]>([])
+    const [currentUser, setCurrentUser] = useState<string>("")
 
     useEffect(() => {
         const opdTahun = getOpdTahunNew()
@@ -43,6 +44,9 @@ const PerjanjianKinerja = () => {
         }
         if (opdTahun?.roles != null) {
             setRoleUser(opdTahun.roles)
+        }
+        if (opdTahun?.user != null) {
+            setCurrentUser(opdTahun.user.nip)
         }
     }, [])
 
@@ -78,7 +82,7 @@ const PerjanjianKinerja = () => {
         const fetchData = async () => {
             setLoading(true)
             const res = await fetch(
-              `${apiPerencanaan}/pk_opd/${kodeOpd}/${tahun}?mode=${encodeURIComponent("DIRECT_SUPERVISOR")}`,
+                `${apiPerencanaan}/pk_opd/${kodeOpd}/${tahun}?mode=${encodeURIComponent("ALL_CANDIDATES")}`,
                 {
                     headers: {
                         Authorization: `${token}`,
@@ -186,7 +190,6 @@ const PerjanjianKinerja = () => {
                 setShowModal(false)
                 setRekinAtasanList([])
             } else {
-                console.log(json)
                 AlertNotification("PK Gagal disimpan", json.message, "error", 5000, true)
             }
         } catch (err) {
@@ -377,6 +380,7 @@ const PerjanjianKinerja = () => {
                             data={data}
                             search={search}
                             roleUser={roleUser}
+                            pegawaiIdLogin={currentUser}
                             onPreviewPk={handlePreviewPk}
                             getCandidates={getCandidates}
                             onSelectAtasan={handleSelectAtasan}
