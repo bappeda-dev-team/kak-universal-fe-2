@@ -94,7 +94,8 @@ export const Sidebar = ({ isZoomed, isOpen, toggleSidebar }: SidebarProps) => {
       url.startsWith("/RKPD") ||
       url.startsWith("/RPJMD") ||
       url === "/tematikpemda" ||
-      url === "/pohonkinerjapemda"
+      url === "/pohonkinerjapemda" ||
+      url === "/laporan-ikd-pemda"
     ) {
       setDataMaster(false);
       setDataMasterOpd(false);
@@ -1226,6 +1227,18 @@ export const Sidebar = ({ isZoomed, isOpen, toggleSidebar }: SidebarProps) => {
                       </Link>
                     </div>
                   </div>
+                  <Link href="/laporan-ikd-pemda">
+                    <li
+                      className={`flex items-center text-sm gap-x-2 cursor-pointer p-2 rounded-xl ${url === "/laporan-ikd-pemda" ? "bg-white text-gray-800" : "hover:bg-slate-500"}`}
+                    >
+                      <TbBadges className="text-xl" />
+                      <span
+                        className={`${!isOpen && "hidden"} origin-left duration-200`}
+                      >
+                        Laporan IKD
+                      </span>
+                    </li>
+                  </Link>
                 </div>
               ) : (
                 <div
