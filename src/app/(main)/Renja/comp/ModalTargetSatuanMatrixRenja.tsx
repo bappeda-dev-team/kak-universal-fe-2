@@ -1,12 +1,11 @@
 'use client'
 
 import React, { useState } from "react";
-import { TbTrash } from "react-icons/tb";
-import { Controller, SubmitHandler, useForm, useFieldArray } from "react-hook-form";
+import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { ButtonSky, ButtonRed } from '@/components/global/Button';
 import { getToken } from "@/components/lib/Cookie";
-import { LoadingButtonClip, LoadingClip } from "@/components/global/Loading";
-import { AlertNotification, AlertQuestion } from "@/components/global/Alert";
+import { LoadingButtonClip } from "@/components/global/Loading";
+import { AlertNotification } from "@/components/global/Alert";
 import { useBrandingContext } from "@/context/BrandingContext";
 
 interface Indikator {
@@ -60,11 +59,7 @@ export const ModalTargetSatuanMatrixRenja: React.FC<modal> = ({ isOpen, onClose,
     });
 
     const token = getToken();
-
-    const [IsLoading, setIsLoading] = useState<boolean>(false);
     const [Proses, setProses] = useState<boolean>(false);
-
-    console.log("DATA MODAL :", Data)
 
     const onSubmit: SubmitHandler<Indikator> = async (data) => {
         const payload = {
