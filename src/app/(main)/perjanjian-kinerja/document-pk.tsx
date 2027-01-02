@@ -19,63 +19,79 @@ interface DocumentProps {
 // Gaya untuk MyDocument
 const styles = StyleSheet.create({
     page: {
-        paddingVertical: 30, // px-20
-        paddingHorizontal: 38, // py-5
-        fontFamily: "Times-Roman",
-        textAlign: 'justify'
+        size: 'A4',
+        paddingTop: 70.87,     // 2,5 cm
+        paddingLeft: 70.87,    // 2,5 cm
+        paddingRight: 56.69,   // 2 cm
+        paddingBottom: 56.69,  // 2 cm (tambahan)
+        fontFamily: 'Helvetica',
+        fontSize: 12,
+        textAlign: 'justify',
     },
+
     center: {
         justifyContent: 'center',
-        alignItems: 'center', // Untuk centering horizontal teks
-    },
-    logoContainer: {
-        marginBottom: 20, // Spasi bawah logo
         alignItems: 'center',
     },
+
+    logoContainer: {
+        marginBottom: 20,
+        alignItems: 'center',
+    },
+
     heading: {
-        fontSize: 14,
+        fontSize: 12,
         fontWeight: 'bold',
         textTransform: 'uppercase',
         textAlign: 'center',
         marginBottom: 5,
     },
+
     heading2: {
-        fontSize: 11,
+        fontSize: 12,
         fontWeight: 'bold',
         textTransform: 'uppercase',
         textAlign: 'center',
         marginBottom: 5,
     },
+
     marginBottom: {
         marginBottom: 20,
     },
+
     paragraph: {
-        fontSize: 11,
+        fontSize: 12,
         marginBottom: 10,
         lineHeight: 1.5,
     },
+
     boldText: {
         fontWeight: 'bold',
     },
+
     flexRow: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 4, // equivalent to Tailwind's gap-1, though you might need to adjust spacing manually or use margins
+        gap: 4,
     },
+
     marginTop: {
-        marginTop: 10, // equivalent to Tailwind's mt-4
+        marginTop: 10,
     },
+
     logoImage: {
         width: 60,
-        objectFit: 'contain'
+        objectFit: 'contain',
     },
+
     tandaTangan: {
-        marginTop: 80,
-        flexDirection: 'row',       // Mengatur item (TTD components) untuk berjajar secara horizontal
-        justifyContent: 'space-evenly', // Mendistribusikan ruang kosong secara merata di antara dan di sekitar item
-        alignItems: 'flex-start',   // Opsional: mengatur item untuk rata di bagian atas (atau 'center', 'flex-end')
-        width: '100%',              // Pastikan kontainer mengambil lebar penuh agar justifyContent berfungsi
+        marginTop: 5,
+        flexDirection: 'row',
+        justifyContent: 'space-evenly',
+        alignItems: 'flex-start',
+        width: '100%',
     },
+
     logo: {
         width: 100,
         height: 100,
@@ -105,6 +121,8 @@ const DocumentPk: React.FC<DocumentProps> = ({ branding, data }) => {
 
         imageToBase64(image).then(setLogoBase64);
     }, []);
+
+    const cleanPlt = (value: string) => value.replace(/\s*\(PLT\)|_PLT/gi, '').trim();
 
     if (!logoBase64) {
         return (
@@ -143,7 +161,7 @@ const DocumentPk: React.FC<DocumentProps> = ({ branding, data }) => {
                 {/* pihak pertama */}
                 {/* bawahan */}
                 <NamaJabatan
-                    nama={data?.pegawai?.nama_pegawai || "-"}
+                    nama={cleanPlt(data?.pegawai?.nama_pegawai || "-")}
                     jabatan={data?.pegawai?.jabatan_pegawai || "-"}
                 />
 
@@ -155,7 +173,7 @@ const DocumentPk: React.FC<DocumentProps> = ({ branding, data }) => {
                 {/* pihak kedua */}
                 {/* atasan */}
                 <NamaJabatan
-                    nama={data?.pegawai?.nama_atasan || "-"}
+                    nama={cleanPlt(data?.pegawai?.nama_atasan || "-")}
                     jabatan={data?.pegawai?.jabatan_atasan || "-"}
                 />
 
@@ -168,7 +186,7 @@ const DocumentPk: React.FC<DocumentProps> = ({ branding, data }) => {
                     Pihak Pertama berjanji akan mewujudkan target kinerja yang seharusnya sesuai lampiran perjanjian ini, dalam rangka mencapai target kinerja jangka menengah seperti yang telah ditetapkan dalam dokumen perencanaan. Keberhasilan dan kegagalan pencapaian target kinerja tersebut menjadi tanggung jawab kami.
                 </Text>
 
-                <Text style={[styles.paragraph, styles.marginTop, styles.marginBottom]}>
+                <Text style={[styles.paragraph, styles.marginTop]}>
                     Pihak kedua akan melakukan supervisi yang diperlukan serta akan melakukan evaluasi terhadap capaian kinerja dari perjanjian ini dan mengambil tindakan yang diperlukan dalam rangka pemberian penghargaan dan sanksi.
                 </Text>
 
@@ -177,7 +195,7 @@ const DocumentPk: React.FC<DocumentProps> = ({ branding, data }) => {
                     {/* pihak kedua */}
                     {data.level == 4 ? (
                         <TTD
-                            nama={data?.pegawai?.nama_atasan || "-"}
+                            nama={cleanPlt(data?.pegawai?.nama_atasan || "-")}
                             nip={""}
                             pihak={data?.pegawai?.jabatan_atasan || "-"}
                             tanggal={false}
@@ -186,8 +204,8 @@ const DocumentPk: React.FC<DocumentProps> = ({ branding, data }) => {
                     ) :
                         (
                             <TTD
-                                nama={data?.pegawai?.nama_atasan || "-"}
-                                nip={data?.pegawai?.nip_atasan || "-"}
+                                nama={cleanPlt(data?.pegawai?.nama_atasan || "-")}
+                                nip={cleanPlt(data?.pegawai?.nip_atasan || "-")}
                                 pihak="Pihak Kedua"
                                 tanggal={true}
                                 isKepalaDaerah={false}
@@ -195,8 +213,8 @@ const DocumentPk: React.FC<DocumentProps> = ({ branding, data }) => {
                         )}
                     {/* pihak pertama */}
                     <TTD
-                        nama={data?.pegawai.nama_pegawai || "-"}
-                        nip={data?.pegawai.nip || "-"}
+                        nama={cleanPlt(data?.pegawai.nama_pegawai || "-")}
+                        nip={cleanPlt(data?.pegawai.nip || "-")}
                         pihak='Pihak Pertama'
                         tanggal
                         isKepalaDaerah={false}
@@ -220,7 +238,7 @@ const DocumentPk: React.FC<DocumentProps> = ({ branding, data }) => {
                     {/* pihak kedua */}
                     {data.level == 4 ? (
                         <TTD
-                            nama={data?.pegawai?.nama_atasan || "-"}
+                            nama={cleanPlt(data?.pegawai?.nama_atasan || "-")}
                             nip={""}
                             pihak={data?.pegawai?.jabatan_atasan || "-"}
                             tanggal={false}
@@ -229,8 +247,8 @@ const DocumentPk: React.FC<DocumentProps> = ({ branding, data }) => {
                     ) :
                         (
                             <TTD
-                                nama={data?.pegawai?.nama_atasan || "-"}
-                                nip={data?.pegawai?.nip_atasan || "-"}
+                                nama={cleanPlt(data?.pegawai?.nama_atasan || "-")}
+                                nip={cleanPlt(data?.pegawai?.nip_atasan || "-")}
                                 pihak={data?.pegawai?.jabatan_atasan || "-"}
                                 tanggal={false}
                                 isKepalaDaerah={false}
@@ -238,8 +256,8 @@ const DocumentPk: React.FC<DocumentProps> = ({ branding, data }) => {
                         )}
                     {/* pihak pertama */}
                     <TTD
-                        nama={data?.pegawai?.nama_pegawai || "-"}
-                        nip={data?.pegawai?.nip || "-"}
+                        nama={cleanPlt(data?.pegawai?.nama_pegawai || "-")}
+                        nip={cleanPlt(data?.pegawai?.nip || "-")}
                         pihak={data?.pegawai?.jabatan_pegawai || ""}
                         tanggal
                         isKepalaDaerah={false}

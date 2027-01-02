@@ -15,8 +15,8 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     marginLeft: 15,
     paddingRight: 15,
-    fontSize: 11,
-    fontFamily: "Times-Roman",
+    fontSize: 12,
+    fontFamily: "Helvetica",
     lineHeight: 1.4, // Sedikit dikurangi agar tidak terlalu renggang saat wrap
   },
   tableRow: {

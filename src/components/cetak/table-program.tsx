@@ -9,32 +9,40 @@ const styles = StyleSheet.create({
 
     // --- Gaya Tabel Umum ---
     table: {
-        width: 'auto',
+        width: '100%',
         marginBottom: 20,
         borderWidth: 1,
+        borderColor: '#000',
     },
+
     tableRow: {
         flexDirection: 'row',
-        alignItems: 'stretch', // Pastikan sel mengisi tinggi baris
+        alignItems: 'stretch',
     },
+
     tableColHeader: {
         padding: 5,
-        backgroundColor: 'white', // Latar belakang abu-abu untuk header
+        backgroundColor: 'white',
         fontWeight: 'bold',
         textAlign: 'center',
-        justifyContent: 'center', // Center content vertically
-        alignItems: 'center', // Center content horizontally
+        justifyContent: 'center',
+        alignItems: 'center',
     },
+
     tableCol: {
-        justifyContent: 'center', // Center content vertically
-        alignItems: 'flex-start', // Default align text to start
-        padding: 10
+        justifyContent: 'center',
+        alignItems: 'flex-start',
+        padding: 10,
     },
+
     colBorderRight: {
         borderRightWidth: 1,
+        borderRightColor: '#000',
     },
+
     colBorderBottom: {
-        borderBottom: 1,
+        borderBottomWidth: 1,
+        borderBottomColor: '#000',
     },
     tableCell: {
         margin: 'auto', // Tidak perlu margin, padding sudah diatur di tableCol
@@ -101,14 +109,16 @@ const TableProgram: React.FC<Program> = ({ data, jenis_item, total }) => (
 
         {/* Total */}
         <View style={styles.tableRow}>
-            <View style={[styles.tableColHeader, styles.tableCellCenter, styles.col1, styles.colBorderRight]}>
+            <View style={[styles.tableColHeader, styles.tableCellCenter, styles.col1, styles.colBorderRight, styles.colBorderBottom]}>
                 <Text style={styles.tableCell}></Text>
             </View>
-            <View style={[styles.tableColHeader, styles.col2, styles.colBorderRight]}>
+            <View style={[styles.tableColHeader, styles.col2, styles.colBorderRight, styles.colBorderBottom]}>
                 <Text style={styles.tableCell}>Jumlah</Text>
             </View>
-            <View style={[styles.tableColHeader, styles.col3]}>
-                <Text style={styles.tableCell}>Rp.{formatRupiah(total || 0)}</Text>
+            <View style={[styles.tableColHeader, styles.col3, styles.colBorderBottom]}>
+                <Text style={styles.tableCell}>
+                    Rp.{formatRupiah(total || 0)}
+                </Text>
             </View>
         </View>
     </View>
