@@ -317,7 +317,7 @@ const Table: React.FC<table> = ({ tipe, id_periode, tahun_awal, tahun_akhir, jen
                         </tr>
                         <tr className="bg-emerald-500 text-white">
                             {Array.from({ length: TOTAL_COLS }).map((_, index) =>
-                                <th className="border-r border-b px-6 py-1">{index + 1}</th>
+                                <th key={index} className="border-r border-b px-6 py-1">{index + 1}</th>
                             )}
                         </tr>
                     </thead>

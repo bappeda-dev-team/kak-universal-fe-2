@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from "react";
-import { TbDeviceFloppy, TbX, TbLayersSelected } from "react-icons/tb";
+import { TbDeviceFloppy, TbX } from "react-icons/tb";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { ButtonSky, ButtonRed } from '@/components/global/Button';
 import { AlertNotification } from "@/components/global/Alert";

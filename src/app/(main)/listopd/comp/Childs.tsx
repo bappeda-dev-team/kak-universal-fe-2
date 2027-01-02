@@ -61,7 +61,7 @@ export const Childs: React.FC<Childs> = ({ id_tematik, onTableShown }) => {
 
     }, [branding, id_tematik, token]);
 
-    const checkHasOpd = (nodes: any) => {
+    const checkHasOpd = useCallback((nodes: any) => {
         if (!nodes) return false;
 
         // handle kalau nodes berupa array atau objek tunggal
@@ -85,7 +85,8 @@ export const Childs: React.FC<Childs> = ({ id_tematik, onTableShown }) => {
         }
 
         return false;
-    };
+    }, []);
+
     const splitData = (nodes: any) => {
         const dataOpd: TematikFindall[] = [];
         const nonDataOpd: any[] = [];
@@ -109,7 +110,7 @@ export const Childs: React.FC<Childs> = ({ id_tematik, onTableShown }) => {
 
     useEffect(() => {
         setHasOpdData(checkHasOpd(Data));
-    }, [Data]);
+    }, [Data, checkHasOpd]);
 
     if (Loading) {
         return (

@@ -109,6 +109,8 @@ const ModalPengampuSubkegiatan = ({
         tahunAwal,
         tahunAkhir,
         retry,
+        token,
+        url
     ]);
 
     const pengampu = data?.pengampu ?? [];

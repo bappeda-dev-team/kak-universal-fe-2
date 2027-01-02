@@ -4,7 +4,6 @@ import { TablePermasalahan } from '@/components/pages/permasalahan/TablePermasal
 import { FiHome } from 'react-icons/fi';
 import { useEffect, useState } from 'react';
 import { getOpdTahun, getUser } from '@/components/lib/Cookie';
-import Maintenance from '@/components/global/Maintenance';
 import { OpdTahunNull, TahunNull } from '@/components/global/OpdTahunNull';
 
 const PermasalahanaOpd = () => {

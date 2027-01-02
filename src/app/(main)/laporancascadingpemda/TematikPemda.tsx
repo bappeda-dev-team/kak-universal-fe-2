@@ -1,7 +1,6 @@
 'use client'
 
-import { getToken } from '@/components/lib/Cookie';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Select from 'react-select'
 import { TahunNull } from '@/components/global/OpdTahunNull';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -9,7 +8,8 @@ import { ButtonBlackBorder } from '@/components/global/Button';
 import { TbEye } from 'react-icons/tb';
 import { useBrandingContext } from '@/context/BrandingContext';
 import { PohonLaporan } from '@/components/lib/Pohon/Cascading/PohonLaporan';
-import PohonTematik from '@/components/pages/Pohon/TematikKab/PohonTematik';
+import { getCascadingPemda, getTematik, CascadingPemda } from './actions';
+import { LoadingBeat } from '@/components/global/Loading';
 
 interface OptionType {
     value: number;
@@ -21,12 +21,13 @@ const TematikPemda = () => {
     const searchParams = useSearchParams();
     const [TematikOption, setTematikOption] = useState<OptionType[]>([]);
     const [Tematik, setTematik] = useState<OptionType | null>(null);
+    const [Pokin, setPokin] = useState<CascadingPemda | null>(null);
+    const [IsLoadingTematik, setIsLoadingTematik] = useState(false);
+    const [IsLoadingPokin, setIsLoadingPokin] = useState(false);
 
-    const token = getToken();
-    const {branding} = useBrandingContext();
+    const { branding } = useBrandingContext();
     const Tahun = branding?.tahun ? branding?.tahun?.value : 0;
     const containerRef = useRef<HTMLDivElement | null>(null);
-    const [IsLoading, setIsLoading] = useState<boolean>(false);
 
     // SHOW ALL
     const [ShowAll, setShowAll] = useState<boolean>(false);
@@ -42,36 +43,48 @@ const TematikPemda = () => {
         }
     }, [searchParams]);
 
-    const fetchTematik = async () => {
-        const API_URL = process.env.NEXT_PUBLIC_API_URL;
-        setIsLoading(true);
-        try {
-            const response = await fetch(`${API_URL}/pohon_kinerja/tematik/${Tahun}`, {
-                method: 'GET',
-                headers: {
-                    Authorization: `${token}`,
-                    'Content-Type': 'application/json',
-                },
-            });
-            if (!response.ok) {
-                throw new Error('cant fetch data opd');
+    useEffect(() => {
+        if (!Tematik || !Tahun) {
+            setPokin(null);
+            return;
+        }
+
+        const fetchData = async () => {
+            setIsLoadingPokin(true);
+
+            try {
+                const response = await getCascadingPemda(Tematik.value, Tahun);
+                setPokin(response);
+            } catch (err) {
+                setPokin(null);
+            } finally {
+                setIsLoadingPokin(false);
             }
-            const data = await response.json();
-            const tema = data.data.map((item: any) => ({
+        };
+
+        fetchData();
+    }, [Tematik, Tahun]);
+
+    const fetchTematik = useCallback(async () => {
+        if (!Tahun) {
+            setTematikOption([]);
+            return;
+        }
+        setIsLoadingTematik(true);
+        try {
+            const response = await getTematik(Tahun);
+            const tema = response.map((item: any) => ({
                 value: item.id,
                 label: item.nama_pohon,
             }));
             setTematikOption(tema);
         } catch (err) {
-            console.log('gagal mendapatkan data opd');
+            console.error("ERROR GET LIST TEMA: ", err)
+            setTematikOption([]);
         } finally {
-            setIsLoading(false);
+            setIsLoadingTematik(false);
         }
-    };
-
-    if (Tahun == undefined) {
-        return <TahunNull />
-    }
+    }, [Tahun]);
 
     const handleSetTematik = (tema: any) => {
         if (!tema) {
@@ -82,6 +95,10 @@ const TematikPemda = () => {
         setTematik(tema);
         router.push(`/laporancascadingpemda?tema=${tema.label}&id=${tema.value}`);
     };
+
+    if (!Tahun) {
+        return <TahunNull />
+    }
 
     return (
         <>
@@ -97,18 +114,13 @@ const TematikPemda = () => {
                         isSearchable
                         isClearable
                         options={TematikOption}
-                        isLoading={IsLoading}
+                        isLoading={IsLoadingTematik}
                         onChange={(option) => {
                             handleSetTematik(option)
                             setShowAll(false);
                         }}
                         placeholder="Masukkan Tema"
-                        value={
-                            searchParams.get('tema') === undefined || !Tematik ?
-                                { label: "Pilih Tematik", value: "" }
-                                :
-                                { label: Tematik?.label, value: Tematik?.value }
-                        }
+                        value={Tematik}
                         onMenuOpen={() => {
                             if (TematikOption.length == 0) {
                                 fetchTematik();
@@ -123,46 +135,51 @@ const TematikPemda = () => {
                     />
                 </div>
             </div>
-            <div className="flex flex-wrap items-center justify-between p-5 border-2 rounded-t-xl mt-2">
-                {!Tematik ?
-                    <h1 className="font-semibold">Pilih Tematik terlebih dahulu</h1>
-                    :
-                    <>
-                        <ButtonBlackBorder
-                            onClick={() => {
-                                if (ShowAll) {
-                                    setShowAll(false);
-                                } else {
-                                    setShowAll(true);
-                                }
-                            }}
-                        >
-                            <TbEye className='mr-1' />
-                            {ShowAll ? 
-                                'Sembunyikan Semua Pohon'
-                            :
-                                'Tampilkan Semua Pohon'
-                            }
-                        </ButtonBlackBorder>
-                    </>
-                }
+            {/* Toolbar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 p-5 border-2 rounded-t-xl mt-2">
+                {!Tematik ? (
+                    <h1 className="font-semibold">
+                        Pilih Tematik terlebih dahulu
+                    </h1>
+                ) : (
+                    <ButtonBlackBorder
+                        onClick={() => setShowAll((prev) => !prev)}
+                    >
+                        <TbEye className="mr-1" />
+                        {ShowAll
+                            ? 'Sembunyikan Semua Pohon'
+                            : 'Tampilkan Semua Pohon'
+                        }
+                    </ButtonBlackBorder>
+                )}
             </div>
-            {Tematik &&
-                <div className='flex flex-col py-3 px-3 border-b-2 border-x-2 rounded-b-xl relative w-full h-[calc(100vh-50px)] max-h-screen overflow-auto'>
-                    <div className="flex flex-col p-2 rounded-b-xl">
-                        <div ref={containerRef} className="tf-tree text-center mt-3">
-                            <PohonTematik
-                                id={Tematik?.value}
-                                show_all={ShowAll}
-                                jenis='laporan'
-                                set_show_all={() => {
-                                    setShowAll(true)
-                                }}
-                            />
+
+            {/* Content */}
+            {Tematik && (
+                <div className="relative w-full h-[calc(100vh-50px)] max-h-screen overflow-auto border-b-2 border-x-2 rounded-b-xl px-3 py-3">
+                    {IsLoadingPokin ? (
+                        <div className="flex justify-center items-center py-10">
+                            <LoadingBeat className="mx-5 py-5" />
                         </div>
-                    </div>
+                    ) : Pokin ? (
+                        <div className="flex flex-col p-2">
+                            <div className="tf-tree text-center mt-3">
+                                <ul>
+                                    <PohonLaporan
+                                        tema={Pokin}
+                                        show_all={ShowAll}
+                                        set_show_all={() => setShowAll((prev) => !prev)}
+                                    />
+                                </ul>
+                            </div>
+                        </div>
+                    ) : (
+                        <div className="flex justify-center items-center py-10 text-gray-500">
+                            Tidak ada data pohon kinerja.
+                        </div>
+                    )}
                 </div>
-            }
+            )}
         </>
     )
 }
