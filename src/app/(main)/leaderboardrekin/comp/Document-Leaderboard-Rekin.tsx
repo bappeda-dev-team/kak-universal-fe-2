@@ -1,9 +1,9 @@
 'use client'
 
 import React from 'react';
-import { Page, Text, View, Document, StyleSheet, Image } from '@react-pdf/renderer';
+import { Page, Text, View, Document, StyleSheet } from '@react-pdf/renderer';
 import { Font } from '@react-pdf/renderer';
-import { Pokin, Pohon } from '../type';
+import { Pokin } from '../type';
 
 Font.register({ family: 'Times-Roman', src: '/font/times.ttf', fontStyle: 'normal', fontWeight: 'normal' });
 Font.registerHyphenationCallback(word => [word]);

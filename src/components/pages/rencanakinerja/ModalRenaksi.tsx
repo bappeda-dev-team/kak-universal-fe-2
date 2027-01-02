@@ -73,7 +73,7 @@ export const ModalRenaksi: React.FC<modal> = ({ isOpen, onClose, id, rekin_id, m
         if (metode === 'lama' && isOpen) {
             fetchRenaksi();
         }
-    }, [id, token, isOpen, metode]);
+    }, [id, token, isOpen, metode, reset]);
 
     const onSubmit: SubmitHandler<FormValue> = async () => {
         const API_URL = process.env.NEXT_PUBLIC_API_URL;

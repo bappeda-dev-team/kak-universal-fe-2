@@ -123,6 +123,7 @@ const Table: React.FC<table> = ({ tipe, id_periode, tahun_awal, tahun_akhir, jen
         User?.roles == "super_admin" ? SelectedOpd?.label : User?.nama_opd;
 
     const { branding } = useBrandingContext();
+    const tahun_aktif = branding.tahun?.value
 
     useEffect(() => {
         const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -132,7 +133,6 @@ const Table: React.FC<table> = ({ tipe, id_periode, tahun_awal, tahun_akhir, jen
         } else {
             url = `sasaran_opd/renstra/${User?.kode_opd}/${tahun_awal}/${tahun_akhir}/${jenis}`;
         }
-        const tahun_aktif = branding.tahun?.value
         const fetchSasaranOpd = async () => {
             setLoading(true);
             try {
@@ -172,7 +172,7 @@ const Table: React.FC<table> = ({ tipe, id_periode, tahun_awal, tahun_akhir, jen
         if (User?.roles !== undefined) {
             fetchSasaranOpd();
         }
-    }, [token, User, FetchTrigger, tahun_awal, tahun_akhir, jenis, SelectedOpd]);
+    }, [token, User, FetchTrigger, tahun_awal, tahun_akhir, jenis, SelectedOpd, tahun_aktif]);
     useEffect(() => {
         const hiddenIds = Sasaran.filter((item) => item.is_hide === true).map(
             (item) => item.id_pohon,
@@ -358,7 +358,7 @@ const Table: React.FC<table> = ({ tipe, id_periode, tahun_awal, tahun_akhir, jen
                         </tr>
                         <tr className="bg-emerald-500 text-white">
                             {Array.from({ length: TOTAL_COLS }).map((_, index) =>
-                                <th className="border-r border-b px-6 py-1">{index + 1}</th>
+                                <th key={index} className="border-r border-b px-6 py-1">{index + 1}</th>
                             )}
                         </tr>
                     </thead>
