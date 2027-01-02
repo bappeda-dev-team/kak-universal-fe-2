@@ -39,7 +39,7 @@ const Table: React.FC<Table> = ({ data, nama_opd }) => {
     }
 
    
-    const cetakKak = async () => {
+    const cetakKak = async (rencanaKinerjaId: string, pegawaiId: string) => {
         const previewWindow = window.open("", "_blank");
 
         if (!previewWindow) {
@@ -56,7 +56,7 @@ const Table: React.FC<Table> = ({ data, nama_opd }) => {
             setLoading(true);
 
             const response = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL}/laporan-kak/download-pdf`,
+                `${process.env.NEXT_PUBLIC_API_URL}/laporan-kak/${rencanaKinerjaId}/${pegawaiId}/download-pdf`,
                 {
                     headers: {
                         Authorization: `${token}`,
@@ -223,7 +223,7 @@ const Table: React.FC<Table> = ({ data, nama_opd }) => {
                                                 <button
                                                     className="p-1 border border-red-500 rounded-full text-red-500 hover:text-white hover:bg-red-400 hover:border-red-400"
                                                     title="Download PDF"
-                                                    onClick={cetakKak}
+                                                    onClick={() => cetakKak(item.id_rencana_kinerja, item.pegawai_id)}
                                                     disabled={Loading}
                                                     >
                                                     <TbPrinter />
